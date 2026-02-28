@@ -1,0 +1,162 @@
+import { useState, useEffect } from 'react';
+import api from '../../services/api.js';
+import { useAuth } from '../../context/AuthContext.jsx';
+import toast from 'react-hot-toast';
+
+const Profile = () => {
+  const { user, updateUser } = useAuth();
+  const [formData, setFormData] = useState({
+    name: '',
+    department: '',
+    year: '',
+    skills: '',
+    bio: ''
+  });
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        name: user.name || '',
+        department: user.department || '',
+        year: user.year || '',
+        skills: user.skills?.join(', ') || '',
+        bio: user.bio || ''
+      });
+    }
+  }, [user]);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const data = {
+        ...formData,
+        skills: formData.skills.split(',').map(s => s.trim()).filter(Boolean),
+        year: formData.year ? parseInt(formData.year) : undefined
+      };
+
+      const response = await api.put('/users/profile', data);
+      updateUser(response.user);
+      toast.success('Profile updated successfully!');
+    } catch (error) {
+      // Error handled by interceptor
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="max-w-2xl">
+      <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">My Profile</h1>
+
+      <form onSubmit={handleSubmit} className="card space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Full Name *
+          </label>
+          <input
+            type="text"
+            name="name"
+            required
+            className="input-field"
+            value={formData.name}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Email
+          </label>
+          <input
+            type="email"
+            disabled
+            className="input-field bg-gray-100 dark:bg-gray-700"
+            value={user?.email || ''}
+          />
+          <p className="text-xs text-gray-500 mt-1">Email cannot be changed</p>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Department *
+          </label>
+          <input
+            type="text"
+            name="department"
+            required
+            className="input-field"
+            value={formData.department}
+            onChange={handleChange}
+          />
+        </div>
+
+        {user?.role === 'student' && (
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              Year *
+            </label>
+            <select
+              name="year"
+              required
+              className="input-field"
+              value={formData.year}
+              onChange={handleChange}
+            >
+              <option value="">Select year</option>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+          </div>
+        )}
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Skills (comma-separated) *
+          </label>
+          <input
+            type="text"
+            name="skills"
+            required
+            className="input-field"
+            placeholder="e.g., React, Node.js, MongoDB"
+            value={formData.skills}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Bio
+          </label>
+          <textarea
+            name="bio"
+            rows="4"
+            className="input-field"
+            placeholder="Tell us about yourself..."
+            value={formData.bio}
+            onChange={handleChange}
+          />
+        </div>
+
+        <button type="submit" disabled={loading} className="btn-primary w-full">
+          {loading ? 'Updating...' : 'Update Profile'}
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default Profile;
+

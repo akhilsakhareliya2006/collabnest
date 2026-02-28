@@ -1,0 +1,54 @@
+import { Link } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { useTheme } from '../../context/ThemeContext.jsx';
+
+const Navbar = () => {
+  const { user, logout } = useAuth();
+  const { darkMode, toggleDarkMode } = useTheme();
+
+  return (
+    <nav className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 fixed top-0 left-0 right-0 z-50 h-16">
+      <div className="px-4 h-full flex items-center justify-between">
+        <Link to="/" className="flex items-center space-x-2">
+          <span className="text-2xl font-bold text-primary-600">CollabNest</span>
+        </Link>
+
+        <div className="flex items-center space-x-4">
+          <button
+            onClick={toggleDarkMode}
+            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            aria-label="Toggle dark mode"
+          >
+            {darkMode ? '☀️' : '🌙'}
+          </button>
+
+          {user ? (
+            <div className="flex items-center space-x-4">
+              <span className="text-sm text-gray-700 dark:text-gray-300">
+                {user.name} ({user.role})
+              </span>
+              <button
+                onClick={logout}
+                className="btn-secondary text-sm"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center space-x-2">
+              <Link to="/login" className="btn-secondary text-sm">
+                Login
+              </Link>
+              <Link to="/register" className="btn-primary text-sm">
+                Register
+              </Link>
+            </div>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
+
