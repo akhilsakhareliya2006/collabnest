@@ -9,7 +9,7 @@ let io;
 export const initializeSocket = (server) => {
   io = new Server(server, {
     cors: {
-      origin: process.env.FRONTEND_URL || 'http://localhost:3003',
+      origin: process.env.FRONTEND_URL || 'http://localhost:3001',
       methods: ['GET', 'POST']
     }
   });

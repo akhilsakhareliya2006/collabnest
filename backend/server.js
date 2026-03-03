@@ -13,6 +13,7 @@ import projectRoutes from './routes/projectRoutes.js';
 import milestoneRoutes from './routes/milestoneRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
 import joinRequestRoutes from './routes/joinRequestRoutes.js';
+import adminRoutes from './routes/admin.js';
 
 // Load env vars
 dotenv.config();
@@ -31,13 +32,14 @@ initializeSocket(server);
 
 // Middleware
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: process.env.FRONTEND_URL || 'http://localhost:3001',
   credentials: true
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Routes
+app.use('/api/admin', adminRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/projects', projectRoutes);

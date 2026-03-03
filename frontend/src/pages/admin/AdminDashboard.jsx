@@ -14,15 +14,31 @@ const AdminDashboard = () => {
 
   const fetchDashboardData = async () => {
     try {
-      const [userStatsData, projectStatsData] = await Promise.all([
-        api.get('/users/stats'),
-        api.get('/projects/stats')
-      ]);
+      const response = await api.get('/admin/dashboard');
 
-      setUserStats(userStatsData.stats);
-      setProjectStats(projectStatsData.stats);
+      const { totalUsers, totalProjects, totalJoinRequests } =
+        response.data.data;
+
+      // Temporary structured data for UI compatibility
+      setUserStats({
+        totalUsers,
+        students: 0,   // You can calculate later
+        faculty: 0,
+        admins: 0
+      });
+
+      setProjectStats({
+        totalProjects,
+        pendingProjects: 0,
+        inProgressProjects: 0,
+        completedProjects: 0,
+        completionRate: 0,
+        techStackStats: [],
+        totalJoinRequests
+      });
+
     } catch (error) {
-      // Error handled by interceptor
+      console.error('Dashboard Error:', error);
     } finally {
       setLoading(false);
     }
