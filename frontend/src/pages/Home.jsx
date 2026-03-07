@@ -4,6 +4,7 @@ import { useTheme } from '../context/ThemeContext.jsx';
 import Loading from '../components/common/Loading.jsx';
 import heroImage from '../images/hero-students.jpg';
 import akhilPhoto from '../images/akhil2.jpeg';
+import logoImage from '../images/logo.jpg';
 
 const Home = () => {
   const { user, loading } = useAuth();
@@ -16,88 +17,136 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-primary-100 dark:from-gray-950 dark:via-gray-900 dark:to-gray-800 text-gray-900 dark:text-white overflow-hidden">
 
-      {/* ================= NAVBAR ================= */}
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/70 dark:bg-gray-900/70 border-b border-gray-200 dark:border-gray-700 h-16">
-        <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
 
-          <Link to="/" className="text-2xl font-extrabold bg-gradient-to-r from-primary-600 to-pink-500 bg-clip-text text-transparent">
-            CollabNest
+      {/* ================= 1️⃣ STYLISH GLASSMORPHISM NAVBAR WITH LOGO ================= */}
+      <nav className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[95vw] max-w-6xl h-20 backdrop-blur-3xl bg-white/15 dark:bg-slate-900/15 border border-white/30 dark:border-slate-800/30 shadow-2xl rounded-3xl px-8 flex items-center justify-between hover:shadow-3xl transition-all duration-500">
+
+        <Link to="/" className="group relative flex items-center p-2 hover:scale-105 transition-all duration-300">
+
+          <div className="relative">
+            <img
+              src={logoImage}
+              alt="CollabNest"
+              className="w-15 h-15 lg:w-16 lg:h-16 object-contain rounded-2xl shadow-2xl border-2 border-white/60 dark:border-slate-800/60 group-hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] group-hover:scale-110 transition-all duration-500 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl p-2"
+            />
+
+            <div className="absolute -inset-2 bg-gradient-to-r from-blue-500/20 via-indigo-500/20 to-slate-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-all duration-700 animate-pulse"></div>
+
+            <div className="absolute inset-0 rounded-3xl border-4 border-white/20 dark:border-slate-800/20 shadow-inner"></div>
+          </div>
+
+          <div className="ml-4 relative hidden lg:block">
+            <span className="text-2xl font-black bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 dark:from-slate-100 dark:via-blue-400 dark:to-slate-100 bg-clip-text drop-shadow-xl tracking-tight">
+              CollabNest
+            </span>
+            <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full group-hover:w-32 transition-all duration-700 delay-150"></div>
+          </div>
+        </Link>
+
+        <div className="flex items-center gap-4">
+
+          <button
+            onClick={toggleDarkMode}
+            className="p-3 rounded-3xl bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl hover:bg-white/90 dark:hover:bg-slate-700/90 shadow-2xl border border-white/50 dark:border-slate-800/50 hover:shadow-3xl hover:scale-110 transition-all duration-400"
+            title="Toggle Dark Mode"
+          >
+            {darkMode ? (
+              <svg className="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+              </svg>
+            )}
+          </button>
+
+          <Link
+            to="/login"
+            className="px-8 py-4 rounded-3xl bg-white/85 dark:bg-slate-800/85 backdrop-blur-3xl border border-slate-200/70 dark:border-slate-700/70 text-base font-semibold text-slate-900 dark:text-slate-100 shadow-2xl hover:shadow-3xl hover:bg-white/95 dark:hover:bg-slate-700/95 hover:-translate-y-1 ring-1 ring-slate-200/50 dark:ring-slate-800/50 transition-all duration-500"
+          >
+            Sign In
           </Link>
 
-          <div className="flex items-center space-x-4">
-            <button
-              onClick={toggleDarkMode}
-              className="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-            >
-              {darkMode ? '☀️' : '🌙'}
-            </button>
+          <Link
+            to="/register"
+            className="group relative px-12 py-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-700 text-white font-bold text-lg rounded-3xl shadow-3xl hover:shadow-4xl ring-4 ring-blue-500/40 hover:ring-blue-400/60 hover:from-blue-700 hover:via-indigo-700 hover:to-slate-800 hover:scale-[1.05] transition-all duration-500 overflow-hidden"
+          >
+            <span className="relative z-10 flex items-center">
+              Start Free
+              <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </span>
 
-            <Link to="/login" className="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
-              Login
-            </Link>
-
-            <Link to="/register" className="px-5 py-2 rounded-lg bg-primary-600 text-white hover:bg-primary-700 shadow-lg transition">
-              Register
-            </Link>
-          </div>
+            <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-transparent to-white/20 -skew-x-12 transform -translate-x-[120%] group-hover:translate-x-[120%] transition-transform duration-1000"></div>
+          </Link>
         </div>
       </nav>
 
+
+
       {/* ================= HERO SECTION ================= */}
-      {/* ================= HERO SECTION ================= */}
-      <section className="relative pt-32 pb-24 px-6">
+      <section className="relative pt-44 pb-24 px-8">
 
-        {/* Background blur shapes */}
-        <div className="absolute w-72 h-72 bg-primary-400 rounded-full blur-3xl opacity-30 top-20 left-10"></div>
-        <div className="absolute w-72 h-72 bg-pink-400 rounded-full blur-3xl opacity-30 bottom-10 right-10"></div>
+        {/* Subtle Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-50/50 to-blue-50/20 dark:from-slate-950/70 dark:to-slate-900/50"></div>
 
-        <div className="relative max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        {/* Small Floating Shapes */}
+        <div className="absolute w-64 h-64 bg-blue-400/10 rounded-full blur-xl top-32 left-12 opacity-40"></div>
+        <div className="absolute w-48 h-48 bg-indigo-400/10 rounded-full blur-xl bottom-32 right-16 opacity-30"></div>
 
-          {/* LEFT SIDE */}
-          <div>
-            <h1 className="text-5xl md:text-6xl font-extrabold leading-tight">
+        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+
+          {/* LEFT SIDE - Small Clean Text */}
+          <div className="space-y-6 lg:space-y-8">
+
+            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
               Build Projects.
               <br />
-              <span className="bg-gradient-to-r from-primary-600 to-pink-500 bg-clip-text text-transparent">
-                Collaborate Smarter.
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-700 bg-clip-text text-transparent mt-2 block">
+                Collaborate Professionally.
               </span>
             </h1>
 
-            <p className="mt-6 text-lg text-gray-600 dark:text-gray-300">
+            <p className="text-lg lg:text-xl text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
               CollabNest connects students and faculty to work on real-world
-              internships and academic projects — all in one smart platform.
+              internships and academic projects—all in one smart platform.
             </p>
 
-            <div className="mt-8 flex space-x-4">
+            <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <Link
                 to="/register"
-                className="px-8 py-3 rounded-xl bg-primary-600 text-white text-lg shadow-xl hover:bg-primary-700 transition"
+                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-lg rounded-3xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
               >
                 Get Started Free
               </Link>
-
               <Link
                 to="/login"
-                className="px-8 py-3 rounded-xl border border-gray-300 dark:border-gray-600 text-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                className="px-8 py-4 border-2 border-slate-200 dark:border-slate-700 rounded-3xl bg-white/80 dark:bg-slate-800/60 backdrop-blur-xl font-semibold text-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                Explore Platform
+                View Platform
               </Link>
             </div>
           </div>
 
-          {/* RIGHT SIDE - REAL IMAGE */}
-          <div className="hidden md:block relative">
-            <div className="absolute -inset-2 bg-gradient-to-r from-primary-500 to-pink-500 rounded-3xl blur opacity-20"></div>
+          {/* RIGHT SIDE - Clean Image */}
+          <div className="relative mt-8 lg:mt-0">
+            <div className="relative group">
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/10 to-slate-500/10 rounded-3xl blur-xl"></div>
+              <img
+                src={heroImage}
+                alt="Students collaborating"
+                className="relative rounded-3xl shadow-2xl object-cover w-full h-[350px] lg:h-[450px] border-4 border-white/90 dark:border-slate-800/80"
+              />
 
-            <img
-              src={heroImage}
-              alt="Students collaborating on project"
-              className="relative rounded-3xl shadow-2xl object-cover w-full h-[400px]"
-            />
+            </div>
           </div>
-
         </div>
       </section>
+
+
+
 
       {/* ================= STATS SECTION ================= */}
       <section className="py-16 bg-white dark:bg-gray-900">
@@ -188,16 +237,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ================= CTA ================= */}
-      <section className="py-24 bg-gradient-to-r from-primary-600 to-pink-600 text-center text-white">
-        <h2 className="text-4xl font-bold mb-6">
-          Ready to Start Your Collaboration Journey?
-        </h2>
-        <Link to="/register" className="bg-white text-primary-600 px-10 py-4 rounded-xl font-semibold shadow-lg hover:scale-105 transition">
-          Create Your Free Account
-        </Link>
-      </section>
-
 
       {/* ================= MADE BY SECTION ================= */}
       <section className="py-24 bg-white dark:bg-gray-900 px-6">
@@ -233,7 +272,7 @@ const Home = () => {
 
             <div className="flex space-x-4">
               <a
-                href="https://github.com/yourusername"
+                href="https://github.com/akhilsakhareliya2006"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
@@ -242,7 +281,7 @@ const Home = () => {
               </a>
 
               <a
-                href="https://linkedin.com/in/yourprofile"
+                href="https://www.linkedin.com/in/akhil-sakhareliya-a3a66b297?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-2 rounded-lg bg-primary-600 text-white hover:bg-primary-700 transition"
