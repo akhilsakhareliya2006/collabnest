@@ -9,33 +9,44 @@ const ProjectList = ({ filters = {} }) => {
   const location = useLocation();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
 
   useEffect(() => {
-    fetchProjects();
-  }, [page, filters, search]);
+    const handler = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 400);
+
+    return () => clearTimeout(handler);
+  }, [search]);
 
   useEffect(() => {
     setPage(1);
-  }, [search]);
+  }, [debouncedSearch]);
+
+  useEffect(() => {
+    fetchProjects();
+  }, [page, filters, debouncedSearch]);
 
   const fetchProjects = async () => {
     setLoading(true);
+    setError(null);
     try {
       const params = new URLSearchParams({
         page: page.toString(),
         limit: '12',
         ...filters
       });
-      if (search) params.append('search', search);
+      if (debouncedSearch) params.append('search', debouncedSearch);
 
       const data = await api.get(`/projects?${params}`);
-      setProjects(data.projects);
-      setTotalPages(data.pages);
+      setProjects(data.projects || []);
+      setTotalPages(data.pages || 1);
     } catch (error) {
-      // Error handled by interceptor
+      setError(error.response?.data?.error || error.message || 'Failed to load projects');
     } finally {
       setLoading(false);
     }
@@ -56,14 +67,14 @@ const ProjectList = ({ filters = {} }) => {
     : 'Explore and filter available projects.';
 
   return (
-    <div className="space-y-6">
-      <div className={`card ${isFacultyProjects ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white border-0' : ''}`}>
+    <div className="m-4 space-y-6">
+      <div className={`card ${isFacultyProjects ? 'bg-blue-900/100 from-primary-500 to-primary-600 text-white border-0' : ''}`}>
         <h1 className={`text-3xl font-bold ${isFacultyProjects ? 'text-white' : 'text-gray-900 dark:text-white'}`}>{heading}</h1>
         <p className={`mt-2 ${isFacultyProjects ? 'text-primary-100' : 'text-gray-600 dark:text-gray-400'}`}>{subtitle}</p>
         {isFacultyProjects && (
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="rounded-lg bg-white/10 px-4 py-3">
-              <p className="text-xs uppercase tracking-wide text-primary-100">Review Flow</p>
+              <p className="text-xs uppercase tracking-wide text-white">Review Flow</p>
               <p className="mt-1 text-sm">Use search to quickly inspect specific titles or stacks.</p>
             </div>
             <div className="rounded-lg bg-white/10 px-4 py-3 inline-flex items-start gap-2">
@@ -84,7 +95,12 @@ const ProjectList = ({ filters = {} }) => {
         </div>
       </div>
 
-      {projects.length === 0 ? (
+      {error ? (
+        <div className="card text-center py-12">
+          <p className="text-red-600 dark:text-red-400">{error}</p>
+          <p className="text-gray-600 dark:text-gray-400 mt-2">Please check the backend and refresh.</p>
+        </div>
+      ) : projects.length === 0 ? (
         <div className="card text-center py-12">
           <p className="text-gray-600 dark:text-gray-400">No projects found</p>
         </div>

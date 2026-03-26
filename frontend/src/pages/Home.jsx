@@ -137,7 +137,7 @@ const Home = () => {
               <img
                 src={heroImage}
                 alt="Students collaborating"
-                className="relative rounded-3xl shadow-2xl object-cover w-full h-[350px] lg:h-[450px] border-4 border-white/90 dark:border-slate-800/80"
+                className="relative rounded-3xl shadow-2xl object-cover w-full h-[350px] lg:h-[450px] border-4 border-white/90 dark:border-slate-800/80 transition-transform duration-500 group-hover:scale-105"
               />
 
             </div>
@@ -263,11 +263,19 @@ const Home = () => {
               </span>
             </h2>
 
-            <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
-              Full-stack MERN developer passionate about building real-world
-              internship and collaboration platforms for students.
-              CollabNest is designed to bridge the gap between learning and
-              practical experience.
+            <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed max-w-2xl text-justify">
+              I am a <span className="font-medium text-blue-900">MERN stack developer</span> skilled in building scalable web applications with
+              <span className="underline decoration-dotted decoration-green-500 underline-offset-4"> MongoDB</span>,
+              <span className="underline decoration-dotted decoration-gray-500 underline-offset-4"> Express.js</span>,
+              <span className="underline decoration-dotted decoration-blue-500 underline-offset-4"> React</span>, and
+              <span className="underline decoration-dotted decoration-green-600 underline-offset-4"> Node.js</span>.
+
+              I specialize in designing
+              <span className="underline decoration-dotted decoration-purple-500 underline-offset-4"> APIs</span>, managing databases, and creating
+              <span className="underline decoration-dotted decoration-pink-500 underline-offset-4"> responsive front-end interfaces</span>.
+
+              With a focus on clean, maintainable code, I enjoy
+              <span className="underline decoration-dotted decoration-indigo-500 underline-offset-4"> solving complex problems</span>, collaborating with teams, and continuously learning new technologies.
             </p>
 
             <div className="flex space-x-4">
@@ -275,7 +283,7 @@ const Home = () => {
                 href="https://github.com/akhilsakhareliya2006"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                className="px-6 py-2 rounded-lg border-2 border-dashed  border-indigo-900 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
               >
                 GitHub
               </a>

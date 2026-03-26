@@ -24,26 +24,30 @@ const AdminDashboard = () => {
   const fetchDashboardData = async () => {
     try {
       const response = await api.get('/admin/dashboard');
+      const userStatsResponse = await api.get('/users/stats');
+      const projectStatsResponse = await api.get('/projects/stats');
 
       const { totalUsers, totalProjects, totalJoinRequests } =
-        response.data.data;
+        response.data;
 
-      // Temporary structured data for UI compatibility
+      const userStatsData = userStatsResponse.stats || {};
+      const projectStatsData = projectStatsResponse.stats || {};
+
       setUserStats({
-        totalUsers,
-        students: 0,   // You can calculate later
-        faculty: 0,
-        admins: 0
+        totalUsers: totalUsers ?? 0,
+        students: userStatsData.students ?? 0,
+        faculty: userStatsData.faculty ?? 0,
+        admins: userStatsData.admins ?? 0
       });
 
       setProjectStats({
-        totalProjects,
-        pendingProjects: 0,
-        inProgressProjects: 0,
-        completedProjects: 0,
-        completionRate: 0,
-        techStackStats: [],
-        totalJoinRequests
+        totalProjects: totalProjects ?? 0,
+        pendingProjects: projectStatsData.pendingProjects ?? 0,
+        inProgressProjects: projectStatsData.inProgressProjects ?? 0,
+        completedProjects: projectStatsData.completedProjects ?? 0,
+        completionRate: projectStatsData.completionRate ?? 0,
+        techStackStats: projectStatsData.techStackStats ?? [],
+        totalJoinRequests: totalJoinRequests ?? 0
       });
 
     } catch (error) {
@@ -56,10 +60,9 @@ const AdminDashboard = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="space-y-6">
-      <div className="card bg-gradient-to-r from-primary-500 to-primary-600 text-white border-0 shadow-lg">
-        <h1 className="text-3xl font-bold mb-2">Admin Dashboard</h1>
-        <p className="text-primary-100">
+    <div className="m-4 space-y-6">
+<div className="card bg-gradient-to-r from-blue-900 to-blue-900 text-white border-0 shadow-lg">        <h1 className="text-3xl font-bold mb-2">Admin Dashboard</h1>
+        <p className="text-white">
           Overview of platform statistics and management.
         </p>
       </div>

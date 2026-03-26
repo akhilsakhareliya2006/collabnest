@@ -73,7 +73,7 @@ const projectSchema = new mongoose.Schema({
 });
 
 // Index for search
-projectSchema.index({ title: 'text', description: 'text' });
+projectSchema.index({ title: 'text', description: 'text', techStack: 'text' });
 
 const Project = mongoose.model('Project', projectSchema);
 

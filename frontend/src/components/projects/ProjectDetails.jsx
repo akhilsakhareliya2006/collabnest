@@ -108,7 +108,7 @@ const ProjectDetails = () => {
           <div className="mb-6">
             <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
               <div
-                className="bg-primary-600 h-3 rounded-full transition-all"
+                className="bg-blue-900 h-3 rounded-full transition-all"
                 style={{ width: `${project.progress}%` }}
               ></div>
             </div>
@@ -119,7 +119,7 @@ const ProjectDetails = () => {
           <h3 className="font-semibold mb-2">Required Skills</h3>
           <div className="flex flex-wrap gap-2">
             {project.requiredSkills?.map((skill, index) => (
-              <span key={index} className="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded">
+              <span key={index} className="px-4 py-2 bg-sky-100 dark:bg-black-900 text-black-800 dark:text-black-200 rounded">
                 {skill}
               </span>
             ))}
@@ -130,7 +130,7 @@ const ProjectDetails = () => {
           <h3 className="font-semibold mb-2">Tech Stack</h3>
           <div className="flex flex-wrap gap-2">
             {project.techStack?.map((tech, index) => (
-              <span key={index} className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded">
+              <span key={index} className="px-4 py-2 bg-sky-100 dark:bg-black-900 text-black-800 dark:text-black-200 rounded">
                 {tech}
               </span>
             ))}
@@ -142,7 +142,7 @@ const ProjectDetails = () => {
           <div className="space-y-2">
             {project.teamMembers?.map((member, index) => (
               <div key={index} className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center text-white">
+                <div className="w-8 h-8 bg-blue-900 rounded-full flex items-center justify-center text-white">
                   {member.name?.charAt(0).toUpperCase()}
                 </div>
                 <span>{member.name}</span>
@@ -160,7 +160,7 @@ const ProjectDetails = () => {
          !project.isClosed && (
           <button
             onClick={() => setShowApplyModal(true)}
-            className="btn-primary mt-4"
+              className="   inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-lg text-white  bg-blue-900 font-medium shadow-md hover:sky-blue-100 hover:shadow-lg hover:scale-105 transition-all duration-300"
           >
             Apply to Join
           </button>

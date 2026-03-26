@@ -1,0 +1,126 @@
+# CollabNest - Internship & Project Collaboration Platform
+
+A full-stack MERN application for colleges to facilitate internship and project collaboration between students, faculty, and administrators.
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React.js
+- Tailwind CSS
+- Axios
+- React Router
+- Socket.io Client
+- React Hot Toast
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB with Mongoose
+- JWT Authentication
+- Socket.io
+- Bcryptjs
+- Express Validator
+
+✅ Complete Feature List by Role
+Here's a comprehensive list of all implemented features in CollabNest, organized by user role (Admin, Faculty, Student). Features are grouped into Common (available to all roles) and Role-Specific sections.
+
+🔐 Common Features (All Roles)
+Authentication System
+
+User registration with role selection (Student/Faculty/Admin)
+Login/logout functionality
+JWT-based authentication with middleware protection
+Protected routes based on user roles
+Dashboard Overview
+
+Personalized dashboard with role-specific statistics
+Real-time data fetching and display
+Notifications System
+
+Real-time notifications via Socket.io
+Unread notification badge in sidebar
+Mark notifications as read
+Notification history view
+Live updates for project status changes
+Project Management (Shared)
+
+View detailed project information
+Project status tracking (Pending/In Progress/Completed)
+Tech stack display
+Project search functionality (debounced search with backend regex matching)
+Chat System
+
+Real-time messaging via Socket.io
+Chat windows and message lists
+User-to-user communication
+Milestone Tracking
+
+Create and manage project milestones
+Milestone progress tracking
+Join Request System
+
+Students can request to join projects
+Faculty/Admin can approve/reject join requests
+👨‍💼 Admin Features
+User Management
+
+View all users with role-based filtering
+Activate/deactivate user accounts
+User statistics dashboard (total users, students, faculty, admins)
+Platform Analytics
+
+Comprehensive dashboard with:
+Total users, projects, and join requests
+Project completion rates and statistics
+Popular tech stack analysis
+User distribution by role
+Project Oversight
+
+View all projects across the platform
+Monitor project statuses and progress
+Access to analytics and reporting
+👨‍🏫 Faculty Features
+Project Approval Workflow
+
+Review pending project proposals
+Approve or reject student project submissions
+Manage project lifecycle from pending to active
+Project Supervision
+
+View all projects on the platform
+Monitor project progress and completion
+Access to project analytics and statistics
+Mentorship Dashboard
+
+Overview of pending approvals
+Project statistics (total, pending, in-progress, completed)
+Quick access to project management tools
+👨‍🎓 Student Features
+Personal Project Management
+
+View projects they are part of
+Track personal project involvement
+Monitor project status and progress
+Project Discovery
+
+Browse all available projects
+Search projects by various criteria
+View project details and requirements
+Profile Management
+
+Update personal information
+Manage profile settings
+View personal project history
+Collaboration Tools
+
+Join project teams via join requests
+Participate in project chats
+Contribute to project milestones
+🛠️ Technical Infrastructure
+Backend: Node.js/Express with MongoDB
+Frontend: React with Vite, Tailwind CSS
+Real-time: Socket.io for live updates
+Authentication: JWT with role-based access control
+State Management: React Context for auth and theme
+API: RESTful endpoints with error handling
+UI Components: Reusable components with dark/light theme support

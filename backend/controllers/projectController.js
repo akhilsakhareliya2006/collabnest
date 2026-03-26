@@ -1,5 +1,7 @@
 import Project from '../models/Project.js';
+import Notification from '../models/Notification.js';
 import { calculateSkillMatch } from '../utils/skillMatch.js';
+import { getIO } from '../config/socket.js';
 
 // @desc    Get all projects
 // @route   GET /api/projects
@@ -12,7 +14,12 @@ export const getProjects = async (req, res) => {
     if (status) query.status = status;
     if (department) query.department = department;
     if (search) {
-      query.$text = { $search: search };
+      // Fallback to partial matching in title/description/techStack
+      query.$or = [
+        { title: { $regex: search, $options: 'i' } },
+        { description: { $regex: search, $options: 'i' } },
+        { techStack: { $regex: search, $options: 'i' } }
+      ];
     }
 
     const projects = await Project.find(query)
@@ -129,6 +136,7 @@ export const updateProject = async (req, res) => {
 
     const { title, description, maxTeamSize, requiredSkills, techStack, status, facultyFeedback, progress } = req.body;
     const fieldsToUpdate = {};
+    const prevStatus = project.status;
 
     if (title) fieldsToUpdate.title = title;
     if (description) fieldsToUpdate.description = description;
@@ -157,6 +165,27 @@ export const updateProject = async (req, res) => {
       .populate('owner', 'name email department year skills')
       .populate('teamMembers', 'name email department year skills')
       .populate('approvedBy', 'name email');
+
+    // Notify project owner when status changes
+    if (fieldsToUpdate.status && fieldsToUpdate.status !== prevStatus) {
+      const action = fieldsToUpdate.status === 'approved' ? 'approved' : fieldsToUpdate.status === 'rejected' ? 'rejected' : fieldsToUpdate.status;
+      const notification = await Notification.create({
+        user: project.owner._id,
+        title: `Project ${action}`,
+        message: `Your project "${project.title}" has been ${action} by ${req.user.name}.`,
+        type: fieldsToUpdate.status === 'approved' ? 'success' : fieldsToUpdate.status === 'rejected' ? 'warning' : 'info',
+        isRead: false
+      });
+
+      try {
+        const io = getIO();
+        io.to(`user-${project.owner._id}`).emit('project-status-updated', {
+          notification
+        });
+      } catch (ioError) {
+        console.error('Socket emit failed:', ioError.message);
+      }
+    }
 
     res.json({
       success: true,

@@ -16,6 +16,7 @@ import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import UserManagement from './pages/admin/UserManagement.jsx';
 import ProjectDetails from './components/projects/ProjectDetails.jsx';
 import ProjectList from './components/projects/ProjectList.jsx';
+import Notifications from './pages/common/Notifications.jsx';
 import Home from './pages/Home.jsx';
 
 import ErrorBoundary from './components/common/ErrorBoundary.jsx';
@@ -137,6 +138,14 @@ function App() {
               />
 
               
+              <Route
+                path="/notifications"
+                element={
+                  <ProtectedRoute>
+                    <Notifications />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/projects/:id"
                 element={

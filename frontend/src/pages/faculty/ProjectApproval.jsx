@@ -85,8 +85,8 @@ const ProjectApproval = () => {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
+    <div className=" m-4 space-y-6">
+      <div className=" card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
         <h1 className="text-3xl font-bold mb-2">Project Approval</h1>
         <p className="text-blue-100 max-w-2xl">
           Review submissions, provide feedback, and approve quality projects for student teams.
@@ -118,11 +118,10 @@ const ProjectApproval = () => {
               <button
                 key={item.key}
                 onClick={() => setFilter(item.key)}
-                className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 font-medium transition-colors ${
-                  active
-                    ? 'bg-primary-600 border-primary-600 text-white'
+                className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 font-medium transition-colors ${active
+                    ? 'bg-sky-700 text-white'
                     : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'
-                }`}
+                  }`}
               >
                 <Icon className={`w-4 h-4 ${active ? 'text-white' : item.accent}`} />
                 {item.label}
@@ -147,15 +146,14 @@ const ProjectApproval = () => {
                       {project.title}
                     </h3>
                   </Link>
-                  <p className="text-gray-600 dark:text-gray-400 mt-2">{project.description}</p>
+                  <p className="text-gray-600 dark:text-black mt-2">{project.description}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <span className={`px-2.5 py-1 rounded-md text-xs font-semibold ${
-                      project.status === 'approved'
+                    <span className={`px-2.5 py-1 rounded-md text-xs font-semibold ${project.status === 'approved'
                         ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
                         : project.status === 'rejected'
-                        ? 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
-                        : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-                    }`}>
+                          ? 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
+                          : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
+                      }`}>
                       {project.status}
                     </span>
                     <span className="px-2.5 py-1 rounded-md text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200">
@@ -182,8 +180,7 @@ const ProjectApproval = () => {
                     <>
                       <button
                         onClick={() => handleApprove(project._id)}
-                        className="btn-primary text-sm inline-flex items-center gap-2"
-                      >
+                        className="btn-primary text-sm inline-flex items-center gap-2 bg-blue-900 text-white hover:bg-blue-700"                      >
                         <CheckCircleIcon className="w-4 h-4" />
                         Approve
                       </button>

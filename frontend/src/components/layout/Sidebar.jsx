@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { USER_ROLES } from '../../utils/constants.js';
@@ -8,32 +9,52 @@ import {
   UserIcon,
   UsersIcon,
   ClockIcon,
-  ChartIcon
+  ChartIcon,
+  BellIcon
 } from '../common/Icons.jsx';
+import api from '../../services/api.js';
 
 const Sidebar = () => {
   const { user } = useAuth();
   const location = useLocation();
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
+
+  useEffect(() => {
+    const fetchUnread = async () => {
+      if (!user) return;
+      try {
+        const data = await api.get('/notifications/unread-count');
+        setUnreadNotifications(data.unreadCount || 0);
+      } catch (error) {
+        // ignore and keep 0
+      }
+    };
+
+    fetchUnread();
+  }, [user]);
 
   const studentLinks = [
     { path: '/student/dashboard', label: 'Dashboard', icon: DashboardIcon },
     { path: '/student/projects', label: 'My Projects', icon: FolderIcon },
     { path: '/student/browse', label: 'Browse Projects', icon: SearchIcon },
-    { path: '/student/profile', label: 'Profile', icon: UserIcon }
+    { path: '/student/profile', label: 'Profile', icon: UserIcon },
+    { path: '/notifications', label: 'Notifications', icon: BellIcon }
   ];
 
   const facultyLinks = [
     { path: '/faculty/dashboard', label: 'Dashboard', icon: DashboardIcon },
     { path: '/faculty/projects', label: 'All Projects', icon: FolderIcon },
     { path: '/faculty/pending', label: 'Pending Approval', icon: ClockIcon },
-    { path: '/faculty/analytics', label: 'Analytics', icon: ChartIcon }
+    { path: '/faculty/analytics', label: 'Analytics', icon: ChartIcon },
+    { path: '/notifications', label: 'Notifications', icon: BellIcon }
   ];
 
   const adminLinks = [
     { path: '/admin/dashboard', label: 'Dashboard', icon: DashboardIcon },
     { path: '/admin/users', label: 'Users', icon: UsersIcon },
     { path: '/admin/projects', label: 'Projects', icon: FolderIcon },
-    { path: '/admin/analytics', label: 'Analytics', icon: ChartIcon }
+    { path: '/admin/analytics', label: 'Analytics', icon: ChartIcon },
+    { path: '/notifications', label: 'Notifications', icon: BellIcon }
   ];
 
   const getLinks = () => {
@@ -74,7 +95,14 @@ const Sidebar = () => {
                   <Icon className="w-5 h-5" />
                 </span>
 
-                <span className="font-medium">{link.label}</span>
+                <div className="flex items-center gap-2">
+                  <span className="font-medium">{link.label}</span>
+                  {link.path === '/notifications' && unreadNotifications > 0 && (
+                    <span className="inline-flex items-center justify-center h-5 min-w-[20px] px-1.5 rounded-full bg-red-500 text-white text-xs font-bold leading-none">
+                      {unreadNotifications > 99 ? '99+' : unreadNotifications}
+                    </span>
+                  )}
+                </div>
               </div>
 
               <span

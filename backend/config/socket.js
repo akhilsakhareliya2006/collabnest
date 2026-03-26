@@ -41,6 +41,9 @@ export const initializeSocket = (server) => {
   io.on('connection', (socket) => {
     console.log(`User connected: ${socket.user.name} (${socket.userId})`);
 
+    // Join user personal room for direct notifications
+    socket.join(`user-${socket.userId}`);
+
     // Join project room
     socket.on('join-project', async (projectId) => {
       try {

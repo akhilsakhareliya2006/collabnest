@@ -14,6 +14,7 @@ import milestoneRoutes from './routes/milestoneRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
 import joinRequestRoutes from './routes/joinRequestRoutes.js';
 import adminRoutes from './routes/admin.js';
+import notificationRoutes from './routes/notificationRoutes.js';
 
 // Load env vars
 dotenv.config();
@@ -46,6 +47,7 @@ app.use('/api/projects', projectRoutes);
 app.use('/api/milestones', milestoneRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/join-requests', joinRequestRoutes);
+app.use('/api/notifications', notificationRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
