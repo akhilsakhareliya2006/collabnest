@@ -23,7 +23,7 @@ const StudentDashboard = () => {
       ]);
 
       setRecentProjects(projectsData.projects);
-      
+
       const myProjects = myProjectsData.projects || [];
       setStats({
         totalProjects: myProjects.length,
@@ -43,20 +43,20 @@ const StudentDashboard = () => {
     <div className="space-y-6">
       <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
         <h1 className="text-3xl font-bold mb-2">Student Dashboard</h1>
-        <p className="text-primary-100 max-w-2xl">
+        <p className="text-white-100 max-w-2xl">
           Track your progress, explore opportunities, and collaborate with your team from one place.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/student/projects"
-            className="inline-flex items-center gap-2 rounded-lg bg-white text-primary-700 px-4 py-2 font-medium hover:bg-primary-50 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-white text-black px-4 py-2 font-medium hover:bg-primary-50 transition-colors"
           >
             <FolderIcon className="w-4 h-4" />
             My Projects
           </Link>
           <Link
             to="/student/browse"
-            className="inline-flex items-center gap-2 rounded-lg border border-primary-300/40 bg-primary-500/20 px-4 py-2 font-medium hover:bg-primary-500/35 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg border border-white bg-grey px-4 py-2 font-medium hover:bg-blue-800 transition-colors"
           >
             <SearchIcon className="w-4 h-4" />
             Browse Projects
@@ -70,7 +70,7 @@ const StudentDashboard = () => {
             title="My Projects"
             value={stats.totalProjects}
             icon={<FolderIcon className="w-6 h-6" />}
-            color="primary"
+            color="blue"
           />
           <StatsCard
             title="Active Projects"
@@ -98,8 +98,11 @@ const StudentDashboard = () => {
         {recentProjects.length === 0 ? (
           <div className="card text-center py-12">
             <p className="text-gray-600 dark:text-gray-400">No projects found</p>
-            <Link to="/student/browse" className="btn-primary mt-4 inline-block">
-              Browse Projects
+            <Link
+              to="/student/browse"
+              className=" border-2 border-dashed  border-indigo-900 inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-lg bg-white text-blue-900 font-medium shadow-md hover:bg-blue-100 hover:shadow-lg hover:scale-105 transition-all duration-300"
+            >
+              Browse Projects 
             </Link>
           </div>
         ) : (

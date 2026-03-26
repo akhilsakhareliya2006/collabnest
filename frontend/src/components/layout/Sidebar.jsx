@@ -58,23 +58,31 @@ const Sidebar = () => {
             <Link
               key={link.path}
               to={link.path}
-              className={`group flex items-center justify-between px-4 py-3 rounded-xl border transition-all ${
-                isActive
-                  ? 'bg-primary-50 dark:bg-primary-900/30 border-primary-200 dark:border-primary-700 text-primary-700 dark:text-primary-300 shadow-sm'
-                  : 'border-transparent text-gray-700 dark:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-700/70 hover:border-gray-200 dark:hover:border-gray-600'
-              }`}
+              className={`group flex items-center justify-between px-4 py-3 rounded-xl border transition-all ${isActive
+                  ? 'bg-blue-900 text-white border-blue-500 shadow-md'
+                  : 'border-transparent text-gray-700 dark:text-gray-300 hover:bg-blue-800/30 hover:border-blue-400/20'
+                }`}
             >
               <div className="flex items-center space-x-3">
-                <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${
-                  isActive ? 'bg-primary-100 dark:bg-primary-900/40' : 'bg-gray-100 dark:bg-gray-700'
-                }`}>
+
+                <span
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg ${isActive
+                      ? 'bg-blue-800 text-white'
+                      : 'bg-gray-100 dark:bg-gray-700 text-gray-500'
+                    }`}
+                >
                   <Icon className="w-5 h-5" />
                 </span>
+
                 <span className="font-medium">{link.label}</span>
               </div>
-              <span className={`h-2 w-2 rounded-full transition-opacity ${
-                isActive ? 'bg-primary-500 opacity-100' : 'bg-transparent opacity-0 group-hover:opacity-100 group-hover:bg-gray-400'
-              }`} />
+
+              <span
+                className={`h-2 w-2 rounded-full transition-opacity ${isActive
+                    ? 'bg-blue-400 opacity-100'
+                    : 'bg-transparent opacity-0 group-hover:opacity-100 group-hover:bg-blue-400'
+                  }`}
+              />
             </Link>
           );
         })}

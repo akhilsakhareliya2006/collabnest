@@ -46,26 +46,26 @@ const MyProjects = () => {
         <div className="flex flex-wrap gap-4 justify-between items-start">
           <div>
             <h1 className="text-3xl font-bold">My Projects</h1>
-            <p className="mt-2 text-primary-100">
+            <p className="mt-2 text-white-100">
               Manage your project portfolio and keep your team progress up to date.
             </p>
           </div>
-          <button onClick={() => setShowForm(true)} className="inline-flex items-center gap-2 rounded-lg bg-white text-primary-700 px-4 py-2 font-semibold hover:bg-primary-50 transition-colors">
+          <button onClick={() => setShowForm(true)} className="inline-flex items-center gap-2 rounded-lg bg-white text-black px-4 py-2 font-semibold hover:bg-primary-50 transition-colors">
             <PlusIcon className="w-4 h-4" />
             Create New Project
           </button>
         </div>
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="rounded-lg bg-white/10 px-4 py-3">
-            <p className="text-xs uppercase tracking-wider text-primary-100">Total Projects</p>
+            <p className="text-xs uppercase tracking-wider text-white">Total Projects</p>
             <p className="text-2xl font-bold">{projects.length}</p>
           </div>
           <div className="rounded-lg bg-white/10 px-4 py-3">
-            <p className="text-xs uppercase tracking-wider text-primary-100">Approved</p>
+            <p className="text-xs uppercase tracking-wider text-white">Approved</p>
             <p className="text-2xl font-bold">{projects.filter((project) => project.status === 'approved').length}</p>
           </div>
           <div className="rounded-lg bg-white/10 px-4 py-3">
-            <p className="text-xs uppercase tracking-wider text-primary-100">Pending</p>
+            <p className="text-xs uppercase tracking-wider text-white">Pending</p>
             <p className="text-2xl font-bold">{projects.filter((project) => project.status === 'pending').length}</p>
           </div>
         </div>
@@ -84,7 +84,7 @@ const MyProjects = () => {
       {projects.length === 0 ? (
         <div className="card text-center py-12">
           <p className="text-gray-600 dark:text-gray-400 mb-4">You have not created any projects yet.</p>
-          <button onClick={() => setShowForm(true)} className="btn-primary inline-flex items-center gap-2">
+          <button onClick={() => setShowForm(true)} className=" border-2 border-dashed  border-indigo-900 inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-lg bg-white text-blue-900 font-medium shadow-md hover:bg-blue-100 hover:shadow-lg hover:scale-105 transition-all duration-300">
             <PlusIcon className="w-4 h-4" />
             Create Your First Project
           </button>
@@ -96,9 +96,7 @@ const MyProjects = () => {
               <div className="flex flex-wrap justify-between items-start gap-4">
                 <div className="flex-1 min-w-[240px]">
                   <Link to={`/projects/${project._id}`}>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-                      {project.title}
-                    </h3>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white hover:text-blue-500 dark:hover:text-blue-400 transition-colors">                    </h3>
                   </Link>
                   <p className="text-gray-600 dark:text-gray-400 mt-2">{project.description}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
@@ -108,11 +106,10 @@ const MyProjects = () => {
                     <span className="px-2.5 py-1 rounded-md bg-gray-100 dark:bg-gray-700">
                       Progress: {project.progress || 0}%
                     </span>
-                    <span className={`px-2.5 py-1 rounded-md text-xs font-medium ${
-                      project.status === 'approved' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
+                    <span className={`px-2.5 py-1 rounded-md text-xs font-medium ${project.status === 'approved' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
                       project.status === 'pending' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' :
-                      'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
-                    }`}>
+                        'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
+                      }`}>
                       {project.status}
                     </span>
                   </div>

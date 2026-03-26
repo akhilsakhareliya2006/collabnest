@@ -41,29 +41,29 @@ const FacultyDashboard = () => {
 
   return (
     <div className="space-y-6">
-      <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
+      <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white m-2">
         <h1 className="text-3xl font-bold mb-2">Faculty Dashboard</h1>
-        <p className="text-primary-100 max-w-2xl">
+        <p className="text-white-900/100 max-w-2xl">
           Review project proposals, mentor student teams, and keep academic outcomes on track.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/faculty/pending"
-            className="inline-flex items-center gap-2 rounded-lg bg-white text-primary-700 px-4 py-2 font-medium hover:bg-primary-50 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-white text-black px-4 py-2 font-medium hover:bg-primary-50 transition-colors"
           >
             <ClockIcon className="w-4 h-4" />
             Pending Approvals
           </Link>
           <Link
             to="/faculty/projects"
-            className="inline-flex items-center gap-2 rounded-lg border border-primary-300/40 bg-primary-500/20 px-4 py-2 font-medium hover:bg-primary-500/35 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg border border-white bg-grey px-4 py-2 font-medium hover:bg-blue-800 transition-colors"
           >
             <FolderIcon className="w-4 h-4" />
             All Projects
           </Link>
           <Link
             to="/faculty/analytics"
-            className="inline-flex items-center gap-2 rounded-lg border border-primary-300/40 bg-primary-500/20 px-4 py-2 font-medium hover:bg-primary-500/35 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg border border-white bg-grey px-4 py-2 font-medium hover:bg-blue-800 transition-colors"
           >
             <ChartIcon className="w-4 h-4" />
             Analytics

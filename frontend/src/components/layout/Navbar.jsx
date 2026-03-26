@@ -11,7 +11,7 @@ const Navbar = () => {
     <nav className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 fixed top-0 left-0 right-0 z-50 h-16">
       <div className="px-4 h-full flex items-center justify-between">
         <Link to="/" className="flex items-center space-x-2">
-          <span className="text-2xl font-bold text-primary-600">CollabNest</span>
+          <span className="text-3xl text-blue-950/100 font-bold">CollabNest</span>
         </Link>
 
         <div className="flex items-center space-x-4">
@@ -25,12 +25,13 @@ const Navbar = () => {
 
           {user ? (
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-700 dark:text-gray-300">
+              <span className="text-sm text-black-700 dark:text-black-300">
                 {user.name} ({user.role})
               </span>
+
               <button
                 onClick={logout}
-                className="btn-secondary text-sm"
+                className="text-sm bg-red-400 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition"
               >
                 Logout
               </button>

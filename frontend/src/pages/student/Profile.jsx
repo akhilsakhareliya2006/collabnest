@@ -64,7 +64,7 @@ const Profile = () => {
           </span>
           <div>
             <h1 className="text-3xl font-bold">My Profile</h1>
-            <p className="text-primary-100 mt-1">Keep your academic profile complete to find better team matches.</p>
+            <p className="text-white mt-1">Keep your academic profile complete to find better team matches.</p>
           </div>
         </div>
       </div>
@@ -161,7 +161,7 @@ const Profile = () => {
           />
         </div>
 
-        <button type="submit" disabled={loading} className="btn-primary w-full sm:w-auto">
+        <button type="submit" disabled={loading} className=" bg-blue-900 border-2 border-dashed btn-primary w-full sm:w-auto">
           {loading ? 'Updating...' : 'Update Profile'}
         </button>
       </form>
