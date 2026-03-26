@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import api from '../../services/api.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import toast from 'react-hot-toast';
+import { UserIcon } from '../../components/common/Icons.jsx';
 
 const Profile = () => {
   const { user, updateUser } = useAuth();
@@ -55,10 +56,20 @@ const Profile = () => {
   };
 
   return (
-    <div className="max-w-2xl">
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">My Profile</h1>
+    <div className="space-y-6">
+      <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
+        <div className="flex items-center gap-4">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
+            <UserIcon className="w-6 h-6" />
+          </span>
+          <div>
+            <h1 className="text-3xl font-bold">My Profile</h1>
+            <p className="text-primary-100 mt-1">Keep your academic profile complete to find better team matches.</p>
+          </div>
+        </div>
+      </div>
 
-      <form onSubmit={handleSubmit} className="card space-y-4">
+      <form onSubmit={handleSubmit} className="card space-y-5 max-w-3xl">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Full Name *
@@ -150,7 +161,7 @@ const Profile = () => {
           />
         </div>
 
-        <button type="submit" disabled={loading} className="btn-primary w-full">
+        <button type="submit" disabled={loading} className="btn-primary w-full sm:w-auto">
           {loading ? 'Updating...' : 'Update Profile'}
         </button>
       </form>

@@ -19,7 +19,7 @@ import adminRoutes from './routes/admin.js';
 dotenv.config();
 
 // Connect to database
-connectDB();
+await connectDB();
 
 // Initialize Express app
 const app = express();

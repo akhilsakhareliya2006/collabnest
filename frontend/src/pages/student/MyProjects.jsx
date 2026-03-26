@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../services/api.js';
-import ProjectCard from '../../components/projects/ProjectCard.jsx';
 import ProjectForm from '../../components/projects/ProjectForm.jsx';
 import Loading from '../../components/common/Loading.jsx';
 import toast from 'react-hot-toast';
+import { PlusIcon, TrashIcon } from '../../components/common/Icons.jsx';
 
 const MyProjects = () => {
   const [projects, setProjects] = useState([]);
@@ -42,11 +42,33 @@ const MyProjects = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">My Projects</h1>
-        <button onClick={() => setShowForm(true)} className="btn-primary">
-          Create New Project
-        </button>
+      <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
+        <div className="flex flex-wrap gap-4 justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold">My Projects</h1>
+            <p className="mt-2 text-primary-100">
+              Manage your project portfolio and keep your team progress up to date.
+            </p>
+          </div>
+          <button onClick={() => setShowForm(true)} className="inline-flex items-center gap-2 rounded-lg bg-white text-primary-700 px-4 py-2 font-semibold hover:bg-primary-50 transition-colors">
+            <PlusIcon className="w-4 h-4" />
+            Create New Project
+          </button>
+        </div>
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="rounded-lg bg-white/10 px-4 py-3">
+            <p className="text-xs uppercase tracking-wider text-primary-100">Total Projects</p>
+            <p className="text-2xl font-bold">{projects.length}</p>
+          </div>
+          <div className="rounded-lg bg-white/10 px-4 py-3">
+            <p className="text-xs uppercase tracking-wider text-primary-100">Approved</p>
+            <p className="text-2xl font-bold">{projects.filter((project) => project.status === 'approved').length}</p>
+          </div>
+          <div className="rounded-lg bg-white/10 px-4 py-3">
+            <p className="text-xs uppercase tracking-wider text-primary-100">Pending</p>
+            <p className="text-2xl font-bold">{projects.filter((project) => project.status === 'pending').length}</p>
+          </div>
+        </div>
       </div>
 
       {showForm && (
@@ -61,27 +83,32 @@ const MyProjects = () => {
 
       {projects.length === 0 ? (
         <div className="card text-center py-12">
-          <p className="text-gray-600 dark:text-gray-400 mb-4">You haven't created any projects yet</p>
-          <button onClick={() => setShowForm(true)} className="btn-primary">
+          <p className="text-gray-600 dark:text-gray-400 mb-4">You have not created any projects yet.</p>
+          <button onClick={() => setShowForm(true)} className="btn-primary inline-flex items-center gap-2">
+            <PlusIcon className="w-4 h-4" />
             Create Your First Project
           </button>
         </div>
       ) : (
         <div className="space-y-4">
           {projects.map((project) => (
-            <div key={project._id} className="card">
-              <div className="flex justify-between items-start">
-                <div className="flex-1">
+            <div key={project._id} className="card hover:shadow-lg transition-shadow">
+              <div className="flex flex-wrap justify-between items-start gap-4">
+                <div className="flex-1 min-w-[240px]">
                   <Link to={`/projects/${project._id}`}>
-                    <h3 className="text-xl font-semibold hover:text-primary-600 dark:hover:text-primary-400">
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
                       {project.title}
                     </h3>
                   </Link>
                   <p className="text-gray-600 dark:text-gray-400 mt-2">{project.description}</p>
-                  <div className="mt-4 flex items-center space-x-4 text-sm text-gray-600 dark:text-gray-400">
-                    <span>Team: {project.teamMembers?.length || 0}/{project.maxTeamSize}</span>
-                    <span>Progress: {project.progress || 0}%</span>
-                    <span className={`px-2 py-1 rounded text-xs ${
+                  <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                    <span className="px-2.5 py-1 rounded-md bg-gray-100 dark:bg-gray-700">
+                      Team: {project.teamMembers?.length || 0}/{project.maxTeamSize}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-md bg-gray-100 dark:bg-gray-700">
+                      Progress: {project.progress || 0}%
+                    </span>
+                    <span className={`px-2.5 py-1 rounded-md text-xs font-medium ${
                       project.status === 'approved' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
                       project.status === 'pending' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' :
                       'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
@@ -90,14 +117,15 @@ const MyProjects = () => {
                     </span>
                   </div>
                 </div>
-                <div className="flex space-x-2 ml-4">
+                <div className="flex gap-2">
                   <Link to={`/projects/${project._id}`} className="btn-secondary text-sm">
                     View
                   </Link>
                   <button
                     onClick={() => handleDelete(project._id)}
-                    className="btn-secondary text-sm bg-red-100 hover:bg-red-200 dark:bg-red-900 dark:hover:bg-red-800"
+                    className="inline-flex items-center gap-2 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 dark:bg-red-900 dark:hover:bg-red-800 dark:text-red-200 font-medium py-2 px-4 transition-colors"
                   >
+                    <TrashIcon className="w-4 h-4" />
                     Delete
                   </button>
                 </div>

@@ -104,7 +104,7 @@ const Home = () => {
             <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
               Build Projects.
               <br />
-              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-700 bg-clip-text text-transparent mt-2 block">
+              <span className="bg-blue-900/100 from-blue-600 via-indigo-600 to-slate-700 bg-clip-text text-transparent mt-3 block">
                 Collaborate Professionally.
               </span>
             </h1>
@@ -117,7 +117,7 @@ const Home = () => {
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <Link
                 to="/register"
-                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-lg rounded-3xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
+                className="px-8 py-4 bg-blue-900/100 from-blue-600 to-indigo-600 text-white font-semibold text-lg rounded-3xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
               >
                 Get Started Free
               </Link>
@@ -152,19 +152,19 @@ const Home = () => {
       <section className="py-16 bg-white dark:bg-gray-900">
         <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center px-6">
           <div>
-            <h3 className="text-4xl font-bold text-primary-600">0+</h3>
+            <h3 className="text-4xl font-bold text-blue-900">0+</h3>
             <p className="text-gray-600 dark:text-gray-400">Active Students</p>
           </div>
           <div>
-            <h3 className="text-4xl font-bold text-primary-600">0+</h3>
+            <h3 className="text-4xl font-bold text-blue-900">0+</h3>
             <p className="text-gray-600 dark:text-gray-400">Live Projects</p>
           </div>
           <div>
-            <h3 className="text-4xl font-bold text-primary-600">0+</h3>
+            <h3 className="text-4xl font-bold text-blue-900">0+</h3>
             <p className="text-gray-600 dark:text-gray-400">Faculty Mentors</p>
           </div>
           <div>
-            <h3 className="text-4xl font-bold text-primary-600">0+</h3>
+            <h3 className="text-4xl font-bold text-blue-900">0+</h3>
             <p className="text-gray-600 dark:text-gray-400">Completion Rate</p>
           </div>
         </div>
@@ -284,7 +284,7 @@ const Home = () => {
                 href="https://www.linkedin.com/in/akhil-sakhareliya-a3a66b297?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-2 rounded-lg bg-primary-600 text-white hover:bg-primary-700 transition"
+                className="px-6 py-2 rounded-lg bg-blue-900/100 text-white hover:bg-primary-700 transition"
               >
                 LinkedIn
               </a>

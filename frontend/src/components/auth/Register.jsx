@@ -48,7 +48,7 @@ const Register = () => {
         skills: formData.skills ? formData.skills.split(',').map(s => s.trim()) : []
       };
       await register(userData);
-      navigate('/');
+      navigate('/dashboard');
     } catch (error) {
       // Error handled by interceptor
     } finally {
@@ -66,12 +66,12 @@ const Register = () => {
           <h1 className="text-4xl font-black bg-gradient-to-r from-slate-700 via-blue-800 to-slate-800 dark:from-slate-200 dark:via-blue-400 dark:to-slate-200 bg-clip-text drop-shadow-xl mb-2">
             CollabNest
           </h1>
-          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200">Create Account</h2>
+          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200 ">Create Account</h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Main Grid Container */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-5 ">
             
             {/* Name Input */}
             <div className="group">
@@ -180,13 +180,13 @@ const Register = () => {
           </div>
 
           <div className="pt-4">
-            <button type="submit" disabled={loading} className="w-full py-4 px-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-700 hover:from-blue-700 hover:via-indigo-700 hover:to-slate-800 text-white font-bold text-lg rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 disabled:opacity-50">
+            <button type="submit" disabled={loading} className="w-full py-4 px-8 bg-blue-900/100 from-blue-600 via-indigo-600 to-slate-700 hover:from-blue-700 hover:via-indigo-700 hover:to-slate-800 text-white font-bold text-lg rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 disabled:opacity-50">
               {loading ? 'Creating account...' : 'Create Account'}
             </button>
             <div className="text-center mt-6">
               <p className="text-slate-600 dark:text-slate-400 font-medium">
                 Already have an account?{' '}
-                <Link to="/login" className="text-blue-600 hover:text-blue-700 dark:text-blue-400 font-bold underline-offset-4 hover:underline">
+                <Link to="/login" className="text-blue-900/100 hover:text-blue-700 dark:text-blue-400 font-bold underline-offset-4 hover:underline">
                   Sign in here
                 </Link>
               </p>

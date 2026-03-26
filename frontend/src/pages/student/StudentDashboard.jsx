@@ -4,6 +4,7 @@ import api from '../../services/api.js';
 import StatsCard from '../../components/dashboard/StatsCard.jsx';
 import ProjectCard from '../../components/projects/ProjectCard.jsx';
 import Loading from '../../components/common/Loading.jsx';
+import { CheckCircleIcon, FolderIcon, RocketIcon, SearchIcon } from '../../components/common/Icons.jsx';
 
 const StudentDashboard = () => {
   const [stats, setStats] = useState(null);
@@ -40,13 +41,27 @@ const StudentDashboard = () => {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          Student Dashboard
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Welcome! Manage your projects and collaborate with your team.
+      <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
+        <h1 className="text-3xl font-bold mb-2">Student Dashboard</h1>
+        <p className="text-primary-100 max-w-2xl">
+          Track your progress, explore opportunities, and collaborate with your team from one place.
         </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/student/projects"
+            className="inline-flex items-center gap-2 rounded-lg bg-white text-primary-700 px-4 py-2 font-medium hover:bg-primary-50 transition-colors"
+          >
+            <FolderIcon className="w-4 h-4" />
+            My Projects
+          </Link>
+          <Link
+            to="/student/browse"
+            className="inline-flex items-center gap-2 rounded-lg border border-primary-300/40 bg-primary-500/20 px-4 py-2 font-medium hover:bg-primary-500/35 transition-colors"
+          >
+            <SearchIcon className="w-4 h-4" />
+            Browse Projects
+          </Link>
+        </div>
       </div>
 
       {stats && (
@@ -54,7 +69,7 @@ const StudentDashboard = () => {
           <StatsCard
             title="My Projects"
             value={stats.totalProjects}
-            icon="📁"
+            icon={<FolderIcon className="w-6 h-6" />}
             color="primary"
           />
           <StatsCard
@@ -66,7 +81,7 @@ const StudentDashboard = () => {
           <StatsCard
             title="Completed"
             value={stats.completedProjects}
-            icon="✅"
+            icon={<CheckCircleIcon className="w-6 h-6" />}
             color="green"
           />
         </div>
@@ -74,9 +89,10 @@ const StudentDashboard = () => {
 
       <div>
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-2xl font-bold">Recent Projects</h2>
-          <Link to="/student/browse" className="text-primary-600 hover:text-primary-700">
-            View All →
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Recent Projects</h2>
+          <Link to="/student/browse" className="inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium">
+            View All
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
         {recentProjects.length === 0 ? (

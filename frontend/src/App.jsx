@@ -17,6 +17,7 @@ import UserManagement from './pages/admin/UserManagement.jsx';
 import ProjectDetails from './components/projects/ProjectDetails.jsx';
 import ProjectList from './components/projects/ProjectList.jsx';
 import Home from './pages/Home.jsx';
+
 import ErrorBoundary from './components/common/ErrorBoundary.jsx';
 import { USER_ROLES } from './utils/constants.js';
 
@@ -135,7 +136,7 @@ function App() {
                 }
               />
 
-              {/* Common Routes */}
+              
               <Route
                 path="/projects/:id"
                 element={

@@ -10,7 +10,7 @@ const Layout = () => {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <Navbar />
       {user && <Sidebar />}
-      <main className={user ? 'ml-64 pt-16 p-6' : 'pt-16 p-6'}>
+      <main className={user ? 'ml-72 pt-16 p-8' : 'pt-16 p-6'}>
         <Outlet />
       </main>
     </div>

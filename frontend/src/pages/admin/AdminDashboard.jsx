@@ -2,6 +2,15 @@ import { useState, useEffect } from 'react';
 import api from '../../services/api.js';
 import StatsCard from '../../components/dashboard/StatsCard.jsx';
 import Loading from '../../components/common/Loading.jsx';
+import {
+  AcademicCapIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  FolderIcon,
+  RocketIcon,
+  ShieldUserIcon,
+  UsersIcon
+} from '../../components/common/Icons.jsx';
 
 const AdminDashboard = () => {
   const [userStats, setUserStats] = useState(null);
@@ -48,11 +57,9 @@ const AdminDashboard = () => {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          Admin Dashboard
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">
+      <div className="card bg-gradient-to-r from-primary-500 to-primary-600 text-white border-0 shadow-lg">
+        <h1 className="text-3xl font-bold mb-2">Admin Dashboard</h1>
+        <p className="text-primary-100">
           Overview of platform statistics and management.
         </p>
       </div>
@@ -64,25 +71,25 @@ const AdminDashboard = () => {
             <StatsCard
               title="Total Users"
               value={userStats.totalUsers}
-              icon="👥"
+              icon={<UsersIcon className="w-6 h-6" />}
               color="primary"
             />
             <StatsCard
               title="Students"
               value={userStats.students}
-              icon="🎓"
-              color="blue"
+              icon={<AcademicCapIcon className="w-6 h-6" />}
+              color="yellow"
             />
             <StatsCard
               title="Faculty"
               value={userStats.faculty}
-              icon="👨‍🏫"
-              color="purple"
+              icon={<UsersIcon className="w-6 h-6" />}
+              color="primary"
             />
             <StatsCard
               title="Admins"
               value={userStats.admins}
-              icon="👤"
+              icon={<ShieldUserIcon className="w-6 h-6" />}
               color="green"
             />
           </div>
@@ -96,25 +103,25 @@ const AdminDashboard = () => {
             <StatsCard
               title="Total Projects"
               value={projectStats.totalProjects}
-              icon="📁"
+              icon={<FolderIcon className="w-6 h-6" />}
               color="primary"
             />
             <StatsCard
               title="Pending"
               value={projectStats.pendingProjects}
-              icon="⏳"
+              icon={<ClockIcon className="w-6 h-6" />}
               color="yellow"
             />
             <StatsCard
               title="In Progress"
               value={projectStats.inProgressProjects}
-              icon="🚀"
-              color="blue"
+              icon={<RocketIcon className="w-6 h-6" />}
+              color="primary"
             />
             <StatsCard
               title="Completed"
               value={projectStats.completedProjects}
-              icon="✅"
+              icon={<CheckCircleIcon className="w-6 h-6" />}
               color="green"
             />
           </div>

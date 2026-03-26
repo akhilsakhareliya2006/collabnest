@@ -22,9 +22,9 @@ const Login = () => {
     setLoading(true);
     try {
       await login(formData.email, formData.password);
-      navigate('/');
+      navigate('/dashboard');
     } catch (error) {
-      // Error handled by API interceptor
+      
     } finally {
       setLoading(false);
     }

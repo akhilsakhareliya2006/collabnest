@@ -9,7 +9,6 @@ const connectDB = async () => {
       process.exit(1);
     }
 
-    // Validate connection string format
     const uri = process.env.MONGODB_URI.trim();
     if (!uri.startsWith('mongodb://') && !uri.startsWith('mongodb+srv://')) {
       console.error(' Invalid MONGODB_URI format. Must start with mongodb:// or mongodb+srv://');
@@ -19,7 +18,7 @@ const connectDB = async () => {
     console.log(' Attempting to connect to MongoDB...');
     
     const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 10000, // 10 seconds timeout
+      serverSelectionTimeoutMS: 10000,
       socketTimeoutMS: 45000,
     });
     
@@ -29,7 +28,7 @@ const connectDB = async () => {
   } catch (error) {
     console.error(`\n MongoDB Connection Error: ${error.message}`);
     
-    // Provide specific error messages
+
     if (error.message.includes('ENOTFOUND') || error.message.includes('querySrv')) {
       console.log('\n This error usually means:');
       console.log('   1. Network Access not configured in MongoDB Atlas');
@@ -46,7 +45,7 @@ const connectDB = async () => {
       console.log('\n Authentication Error:');
       console.log('   1. Check username and password in connection string');
       console.log('   2. If password has special characters, URL encode them:');
-      console.log('      @ → %40, # → %23, $ → %24, % → %25, etc.');
+      console.log('      @ → %40, # → %23, $ → %24, %25, etc.');
       console.log('   3. Verify user exists in MongoDB Atlas → Database Access');
     } else if (error.message.includes('timeout')) {
       console.log('\n Connection Timeout:');
@@ -57,7 +56,13 @@ const connectDB = async () => {
     
     console.log('\n For local MongoDB, use: mongodb://localhost:27017/collabnest');
     console.log(' See MONGODB_SETUP.md for detailed setup instructions\n');
-    process.exit(1);
+    
+
+    if (process.env.NODE_ENV === 'production') {
+      process.exit(1);
+    } else {
+      console.log(' Continuing in development mode without database connection...\n');
+    }
   }
 };
 
