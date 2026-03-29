@@ -1,6 +1,7 @@
 import JoinRequest from '../models/JoinRequest.js';
 import Project from '../models/Project.js';
 import { calculateSkillMatch } from '../utils/skillMatch.js';
+import sendEmail from '../utils/emailService.js';
 
 // @desc    Get all join requests for a project
 // @route   GET /api/projects/:projectId/join-requests
@@ -212,6 +213,16 @@ export const respondToJoinRequest = async (req, res) => {
     const updatedRequest = await JoinRequest.findById(joinRequest._id)
       .populate('applicant', 'name email department year skills')
       .populate('project', 'title description teamMembers');
+
+    // Send Email Notification
+    if (updatedRequest) {
+      const action = status === 'accepted' ? 'accepted into' : 'rejected from';
+      await sendEmail({
+        to: updatedRequest.applicant.email,
+        subject: `CollabNest: Join Request ${status === 'accepted' ? 'Accepted' : 'Rejected'}`,
+        text: `Hi ${updatedRequest.applicant.name},\n\nYour request to join the project "${updatedRequest.project.title}" has been ${action} the team.\n\nLog in to CollabNest to check the details.`,
+      });
+    }
 
     res.json({
       success: true,

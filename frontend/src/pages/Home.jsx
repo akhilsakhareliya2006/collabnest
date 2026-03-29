@@ -43,19 +43,19 @@ const Home = () => {
           </div>
         </Link>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
 
           <button
             onClick={toggleDarkMode}
-            className="p-3 rounded-3xl bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl hover:bg-white/90 dark:hover:bg-slate-700/90 shadow-2xl border border-white/50 dark:border-slate-800/50 hover:shadow-3xl hover:scale-110 transition-all duration-400"
+            className="p-2 md:p-3 rounded-2xl md:rounded-3xl bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl hover:bg-white/90 dark:hover:bg-slate-700/90 shadow-2xl border border-white/50 dark:border-slate-800/50 hover:shadow-3xl hover:scale-110 transition-all duration-400"
             title="Toggle Dark Mode"
           >
             {darkMode ? (
-              <svg className="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-5 h-5 md:w-6 md:h-6 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
               </svg>
             ) : (
-              <svg className="w-6 h-6 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-5 h-5 md:w-6 md:h-6 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
               </svg>
             )}
@@ -63,18 +63,18 @@ const Home = () => {
 
           <Link
             to="/login"
-            className="px-8 py-4 rounded-3xl bg-white/85 dark:bg-slate-800/85 backdrop-blur-3xl border border-slate-200/70 dark:border-slate-700/70 text-base font-semibold text-slate-900 dark:text-slate-100 shadow-2xl hover:shadow-3xl hover:bg-white/95 dark:hover:bg-slate-700/95 hover:-translate-y-1 ring-1 ring-slate-200/50 dark:ring-slate-800/50 transition-all duration-500"
+            className="px-4 py-2 md:px-8 md:py-4 rounded-xl md:rounded-3xl bg-white/85 dark:bg-slate-800/85 backdrop-blur-3xl border border-slate-200/70 dark:border-slate-700/70 text-sm md:text-base font-semibold text-slate-900 dark:text-slate-100 shadow-xl hover:shadow-2xl hover:bg-white/95 dark:hover:bg-slate-700/95 hover:-translate-y-1 ring-1 ring-slate-200/50 dark:ring-slate-800/50 transition-all duration-500"
           >
             Sign In
           </Link>
 
           <Link
             to="/register"
-            className="group relative px-12 py-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-700 text-white font-bold text-lg rounded-3xl shadow-3xl hover:shadow-4xl ring-4 ring-blue-500/40 hover:ring-blue-400/60 hover:from-blue-700 hover:via-indigo-700 hover:to-slate-800 hover:scale-[1.05] transition-all duration-500 overflow-hidden"
+            className="group relative px-4 py-2 md:px-12 md:py-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-700 text-white font-bold text-sm md:text-lg rounded-xl md:rounded-3xl shadow-2xl hover:shadow-3xl ring-2 md:ring-4 ring-blue-500/40 hover:ring-blue-400/60 hover:from-blue-700 hover:via-indigo-700 hover:to-slate-800 hover:scale-[1.05] transition-all duration-500 overflow-hidden"
           >
             <span className="relative z-10 flex items-center">
-              Start Free
-              <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              Start
+              <svg className="w-4 h-4 md:w-5 md:h-5 ml-1 md:ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </span>
@@ -101,7 +101,7 @@ const Home = () => {
           {/* LEFT SIDE - Small Clean Text */}
           <div className="space-y-6 lg:space-y-8">
 
-            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
               Build Projects.
               <br />
               <span className="bg-blue-900/100 from-blue-600 via-indigo-600 to-slate-700 bg-clip-text text-transparent mt-3 block">
@@ -117,13 +117,13 @@ const Home = () => {
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <Link
                 to="/register"
-                className="px-8 py-4 bg-blue-900/100 from-blue-600 to-indigo-600 text-white font-semibold text-lg rounded-3xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
+                className="px-6 py-3 md:px-8 md:py-4 bg-blue-900/100 from-blue-600 to-indigo-600 text-white font-semibold text-base md:text-lg rounded-3xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 text-center"
               >
                 Get Started Free
               </Link>
               <Link
                 to="/login"
-                className="px-8 py-4 border-2 border-slate-200 dark:border-slate-700 rounded-3xl bg-white/80 dark:bg-slate-800/60 backdrop-blur-xl font-semibold text-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                className="px-6 py-3 md:px-8 md:py-4 border-2 border-slate-200 dark:border-slate-700 rounded-3xl bg-white/80 dark:bg-slate-800/60 backdrop-blur-xl font-semibold text-base md:text-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center"
               >
                 View Platform
               </Link>

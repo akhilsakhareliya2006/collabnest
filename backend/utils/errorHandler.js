@@ -1,3 +1,9 @@
+export const createError = (statusCode, message) => {
+  const error = new Error(message);
+  error.statusCode = statusCode;
+  return error;
+};
+
 export const errorHandler = (err, req, res, next) => {
   let error = { ...err };
   error.message = err.message;

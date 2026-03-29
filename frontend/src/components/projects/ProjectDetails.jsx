@@ -7,6 +7,8 @@ import MilestoneCard from '../milestones/MilestoneCard.jsx';
 import ChatWindow from '../chat/ChatWindow.jsx';
 import toast from 'react-hot-toast';
 import { USER_ROLES, PROJECT_STATUS } from '../../utils/constants.js';
+import certificateApi from '../../services/certificateApi.js';
+import CertificateList from '../CertificateList.jsx';
 
 const ProjectDetails = () => {
   const { id } = useParams();
@@ -29,6 +31,8 @@ const ProjectDetails = () => {
     try {
       const data = await api.get(`/projects/${id}`);
       setProject(data.project);
+      // Prefill college name input from project if available
+      setCollegeNameInput(data.project?.collegeName || data.project?.department || '');
     } catch (error) {
       // Error handled by interceptor
     } finally {
@@ -61,30 +65,89 @@ const ProjectDetails = () => {
     member => member._id === user?.id || member.toString() === user?.id
   );
 
+  const [certificatesVisible, setCertificatesVisible] = useState(false);
+  const [refreshCertificatesKey, setRefreshCertificatesKey] = useState(0);
+  const [initialPreviewUrl, setInitialPreviewUrl] = useState(null);
+  const [generatedList, setGeneratedList] = useState(null);
+  const [design, setDesign] = useState('modern');
+  const [collegeNameInput, setCollegeNameInput] = useState('');
+  const [collegeLogoInput, setCollegeLogoInput] = useState('');
+  const [signatureUrlInput, setSignatureUrlInput] = useState('');
+
+  const handleGenerateCertificates = async () => {
+    try {
+      const payload = { design };
+      if (collegeNameInput) payload.collegeName = collegeNameInput;
+      if (collegeLogoInput) payload.collegeLogoUrl = collegeLogoInput;
+      if (signatureUrlInput) payload.signatureUrl = signatureUrlInput;
+
+      const data = await certificateApi.generateCertificates(id, payload);
+      toast.success('Certificates generated successfully');
+      setCertificatesVisible(true);
+      setRefreshCertificatesKey(k => k + 1);
+
+      // If certificates returned, open first one in preview
+      const first = data.certificates && data.certificates.find(c => !c.skipped);
+      setGeneratedList(data.certificates || null);
+      if (first) {
+        const backendBase = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
+        const url = first.url?.startsWith('http') ? first.url : `${backendBase}${first.url}`;
+        setInitialPreviewUrl(url);
+      }
+    } catch (error) {
+      // interceptor will show error
+    }
+  };
+
+  const handleMarkCompleted = async () => {
+    try {
+      await api.put(`/projects/${id}`, { status: PROJECT_STATUS.COMPLETED });
+      toast.success('Project marked as completed');
+      fetchProject();
+    } catch (error) {
+      // Interceptor will handle errors
+    }
+  };
+
   if (loading) return <Loading />;
   if (!project) return <div>Project not found</div>;
 
   return (
     <div className="space-y-6">
       <div className="card">
-        <div className="flex justify-between items-start mb-4">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
+          <div className="w-full">
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-1 md:mb-2 break-words">
               {project.title}
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
+            <p className="text-sm md:text-base text-gray-600 dark:text-gray-400">
               by {project.owner?.name} • {project.department}
             </p>
           </div>
-          <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-            project.status === PROJECT_STATUS.APPROVED ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
-            project.status === PROJECT_STATUS.PENDING ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' :
+          <span className={`shrink-0 px-3 py-1 rounded-full text-xs md:text-sm font-medium ${
+            project.status === 'approved' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
+            project.status === 'pending' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' :
             'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
           }`}>
-            {project.status}
+            {project.status.toUpperCase()}
           </span>
         </div>
+        <div className="flex items-center gap-3 mt-4">
+          {project.status !== PROJECT_STATUS.COMPLETED && (user?.role === USER_ROLES.FACULTY || user?.role === USER_ROLES.ADMIN) && (
+            <button onClick={handleMarkCompleted} className="inline-flex items-center gap-2 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">
+              ✅ Mark Completed
+            </button>
+          )}
 
+          {project.status === PROJECT_STATUS.COMPLETED && (user?.role === USER_ROLES.FACULTY || user?.role === USER_ROLES.ADMIN) && (
+            <div className="flex items-center gap-3">
+              <input placeholder="College name (optional)" value={collegeNameInput} onChange={(e) => setCollegeNameInput(e.target.value)} className="input-field px-3 py-2 rounded" />
+              <button onClick={handleGenerateCertificates} className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                🎓 Generate Certificates
+              </button>
+            </div>
+          )}
+        </div>
         <p className="text-gray-700 dark:text-gray-300 mb-6">{project.description}</p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
@@ -169,6 +232,14 @@ const ProjectDetails = () => {
 
       {isTeamMember && (
         <>
+          <div className="mb-6">
+            <button
+              onClick={() => navigate(`/projects/${id}/files`)}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              📁 View Project Files
+            </button>
+          </div>
           <MilestoneCard projectId={id} />
           <ChatWindow projectId={id} />
         </>
@@ -199,6 +270,14 @@ const ProjectDetails = () => {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Certificates section */}
+      { (certificatesVisible || (user?.role === USER_ROLES.STUDENT && isTeamMember && project.status === PROJECT_STATUS.COMPLETED)) && (
+        <div className="card mt-6">
+          <h3 className="font-semibold mb-2">Certificates</h3>
+          <CertificateList key={refreshCertificatesKey} projectId={id} forProject={user?.role !== USER_ROLES.STUDENT} initialPreviewUrl={initialPreviewUrl} initialList={generatedList} />
         </div>
       )}
     </div>

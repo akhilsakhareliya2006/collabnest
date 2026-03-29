@@ -51,7 +51,7 @@ const Notifications = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="space-y-6 p-4">
+    <div className=" m-4 space-y-6 p-4">
       <h1 className="text-3xl font-bold">Notifications</h1>
 
       {notifications.length === 0 ? (

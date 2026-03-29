@@ -60,13 +60,13 @@ const Register = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20 dark:from-slate-950 dark:to-slate-900/80 p-4 lg:p-8">
       
       {/* Increased max-width to allow horizontal growth */}
-      <div className="w-full max-w-4xl backdrop-blur-2xl rounded-[2.5rem] shadow-2xl border border-slate-200/50 dark:border-slate-700/50 p-8 lg:p-10 bg-white/95 dark:bg-slate-900/95">
+      <div className="w-full max-w-4xl backdrop-blur-2xl rounded-3xl md:rounded-[2.5rem] shadow-2xl border border-slate-200/50 dark:border-slate-700/50 p-6 md:p-8 lg:p-10 bg-white/95 dark:bg-slate-900/95">
         
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-black bg-gradient-to-r from-slate-700 via-blue-800 to-slate-800 dark:from-slate-200 dark:via-blue-400 dark:to-slate-200 bg-clip-text drop-shadow-xl mb-2">
+        <div className="text-center mb-6 md:mb-8">
+          <h1 className="text-3xl md:text-4xl font-black bg-gradient-to-r from-slate-700 via-blue-800 to-slate-800 dark:from-slate-200 dark:via-blue-400 dark:to-slate-200 bg-clip-text drop-shadow-xl mb-2">
             CollabNest
           </h1>
-          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-200 ">Create Account</h2>
+          <h2 className="text-lg md:text-xl font-bold text-slate-800 dark:text-slate-200 ">Create Account</h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">

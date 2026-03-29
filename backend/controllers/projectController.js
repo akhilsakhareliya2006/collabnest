@@ -2,6 +2,7 @@ import Project from '../models/Project.js';
 import Notification from '../models/Notification.js';
 import { calculateSkillMatch } from '../utils/skillMatch.js';
 import { getIO } from '../config/socket.js';
+import sendEmail from '../utils/emailService.js';
 
 // @desc    Get all projects
 // @route   GET /api/projects
@@ -176,6 +177,15 @@ export const updateProject = async (req, res) => {
         type: fieldsToUpdate.status === 'approved' ? 'success' : fieldsToUpdate.status === 'rejected' ? 'warning' : 'info',
         isRead: false
       });
+
+      // Send Email Notification
+      if (fieldsToUpdate.status === 'approved' || fieldsToUpdate.status === 'rejected') {
+        await sendEmail({
+          to: project.owner.email,
+          subject: `CollabNest: Your Project "${project.title}" has been ${action}`,
+          text: `Hi ${project.owner.name},\n\nYour project "${project.title}" has been ${action} by ${req.user.name}.\n\nLog in to CollabNest to check the details.`,
+        });
+      }
 
       try {
         const io = getIO();

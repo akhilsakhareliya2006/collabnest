@@ -15,17 +15,18 @@ const ProjectCard = ({ project }) => {
   };
 
   return (
-    <div className="card hover:shadow-lg transition-shadow">
-      <div className="flex justify-between items-start mb-4">
-        <Link to={`/projects/${project._id}`} className="flex-1">
-          <h3 className="text-xl font-semibold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400">
-            {project.title}
-          </h3>
-        </Link>
-        <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(project.status)}`}>
-          {project.status}
-        </span>
-      </div>
+    <Link to={`/projects/${project._id}`} className="block">
+      <div className="card hover:shadow-lg transition-shadow">
+        <div className="flex justify-between items-start mb-4">
+          <div className="flex-1">
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400">
+              {project.title}
+            </h3>
+          </div>
+          <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(project.status)}`}>
+            {project.status}
+          </span>
+        </div>
 
       <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
         {project.description}
@@ -65,6 +66,7 @@ const ProjectCard = ({ project }) => {
         </div>
       )}
     </div>
+    </Link>
   );
 };
 

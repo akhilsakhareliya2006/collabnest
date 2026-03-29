@@ -7,9 +7,17 @@ import Project from '../models/Project.js';
 let io;
 
 export const initializeSocket = (server) => {
+  const allowedOrigins = [
+    process.env.FRONTEND_URL,
+    'http://localhost:3000',
+    'http://localhost:3001',
+    'http://localhost:3002',
+    'http://localhost:5173'
+  ].filter(Boolean);
+
   io = new Server(server, {
     cors: {
-      origin: process.env.FRONTEND_URL || 'http://localhost:3001',
+      origin: allowedOrigins,
       methods: ['GET', 'POST']
     }
   });

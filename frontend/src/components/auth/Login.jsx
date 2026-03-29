@@ -34,16 +34,16 @@ const Login = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20 dark:from-slate-950 dark:to-slate-900/80 p-4 lg:p-8">
       
       {/* Centered Form Card */}
-      <div className="w-full max-w-md lg:max-w-lg space-y-8 backdrop-blur-2xl rounded-[2.5rem] shadow-2xl border border-slate-200/50 dark:border-slate-700/50 p-8 lg:p-12 bg-white/95 dark:bg-slate-900/95">
+      <div className="w-full max-w-md lg:max-w-lg space-y-6 md:space-y-8 backdrop-blur-2xl rounded-3xl md:rounded-[2.5rem] shadow-2xl border border-slate-200/50 dark:border-slate-700/50 p-6 md:p-8 lg:p-12 bg-white/95 dark:bg-slate-900/95">
         
         {/* Header - Improved Typography */}
         <div className="text-center">
-          <h1 className="text-4xl lg:text-5xl font-black bg-gradient-to-r from-slate-700 via-blue-800 to-slate-800 dark:from-slate-200 dark:via-blue-400 dark:to-slate-200 bg-clip-text drop-shadow-xl mb-6">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black bg-gradient-to-r from-slate-700 via-blue-800 to-slate-800 dark:from-slate-200 dark:via-blue-400 dark:to-slate-200 bg-clip-text drop-shadow-xl mb-4 md:mb-6">
             CollabNest
           </h1>
           <div>
-            <h2 className="text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 mb-1">Welcome</h2>
-            <p className="text-slate-600 dark:text-slate-400 font-semibold text-lg">Back to CollabNest</p>
+            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 mb-1">Welcome</h2>
+            <p className="text-slate-600 dark:text-slate-400 font-semibold text-base md:text-lg">Back to CollabNest</p>
           </div>
         </div>
 
