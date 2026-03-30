@@ -40,7 +40,7 @@ const StudentDashboard = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="space-y-6">
+    <div className="m-8 space-y-6">
       <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
         <h1 className="text-3xl font-bold mb-2">Student Dashboard</h1>
         <p className="text-white-100 max-w-2xl">

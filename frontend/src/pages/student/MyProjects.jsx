@@ -41,7 +41,7 @@ const MyProjects = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="space-y-6">
+    <div className="m-8 space-y-6">
       <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
         <div className="flex flex-wrap gap-4 justify-between items-start">
           <div>

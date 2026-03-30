@@ -2,6 +2,7 @@ import JoinRequest from '../models/JoinRequest.js';
 import Project from '../models/Project.js';
 import { calculateSkillMatch } from '../utils/skillMatch.js';
 import sendEmail from '../utils/emailService.js';
+import { awardBadge } from '../utils/badgeService.js';
 
 // @desc    Get all join requests for a project
 // @route   GET /api/projects/:projectId/join-requests
@@ -204,6 +205,12 @@ export const respondToJoinRequest = async (req, res) => {
       }
 
       await project.save();
+
+      // Check if user is now part of multiple projects (awarding Team Player)
+      const joinedProjectsCount = await Project.countDocuments({ teamMembers: joinRequest.applicant._id });
+      if (joinedProjectsCount >= 2) {
+        await awardBadge(joinRequest.applicant._id, 'Team Player');
+      }
     }
 
     joinRequest.status = status;

@@ -61,6 +61,7 @@ const ProjectDetails = () => {
     }
   };
 
+
   const isTeamMember = project?.teamMembers?.some(
     member => member._id === user?.id || member.toString() === user?.id
   );
@@ -113,8 +114,8 @@ const ProjectDetails = () => {
   if (!project) return <div>Project not found</div>;
 
   return (
-    <div className="space-y-6">
-      <div className="card">
+    <div className="m-4 space-y-6">
+      <div className=" card">
         <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
           <div className="w-full">
             <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-1 md:mb-2 break-words">
@@ -142,7 +143,7 @@ const ProjectDetails = () => {
           {project.status === PROJECT_STATUS.COMPLETED && (user?.role === USER_ROLES.FACULTY || user?.role === USER_ROLES.ADMIN) && (
             <div className="flex items-center gap-3">
               <input placeholder="College name (optional)" value={collegeNameInput} onChange={(e) => setCollegeNameInput(e.target.value)} className="input-field px-3 py-2 rounded" />
-              <button onClick={handleGenerateCertificates} className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+              <button onClick={handleGenerateCertificates} className=" size-12 w-96 inline-flex items-center gap-3 px-4 py-2 bg-blue-900 text-white rounded-lg hover:bg-sky-700 transition-colors">
                 🎓 Generate Certificates
               </button>
             </div>

@@ -60,7 +60,7 @@ const AdminDashboard = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="m-4 space-y-6">
+    <div className="m-8 space-y-6">
 <div className="card bg-gradient-to-r from-blue-900 to-blue-900 text-white border-0 shadow-lg">        <h1 className="text-3xl font-bold mb-2">Admin Dashboard</h1>
         <p className="text-white">
           Overview of platform statistics and management.

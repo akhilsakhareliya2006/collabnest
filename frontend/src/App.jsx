@@ -19,6 +19,7 @@ import ProjectList from './components/projects/ProjectList.jsx';
 import ProjectFiles from './components/files/ProjectFiles.jsx';
 import Notifications from './pages/common/Notifications.jsx';
 import Home from './pages/Home.jsx';
+import Leaderboard from './pages/Leaderboard.jsx';
 
 import ErrorBoundary from './components/common/ErrorBoundary.jsx';
 import { USER_ROLES } from './utils/constants.js';
@@ -69,6 +70,14 @@ function App() {
                     </ProtectedRoute>
                   }
                 />
+                <Route
+                  path="/student/leaderboard"
+                  element={
+                    <ProtectedRoute allowedRoles={[USER_ROLES.STUDENT]}>
+                      <Leaderboard />
+                    </ProtectedRoute>
+                  }
+                />
 
                 {/* Faculty Routes */}
                 <Route
@@ -100,6 +109,14 @@ function App() {
                   element={
                     <ProtectedRoute allowedRoles={[USER_ROLES.FACULTY]}>
                       <FacultyDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/faculty/leaderboard"
+                  element={
+                    <ProtectedRoute allowedRoles={[USER_ROLES.FACULTY]}>
+                      <Leaderboard />
                     </ProtectedRoute>
                   }
                 />

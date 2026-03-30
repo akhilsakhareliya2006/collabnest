@@ -3,6 +3,7 @@ import api from '../../services/api.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import toast from 'react-hot-toast';
 import { UserIcon } from '../../components/common/Icons.jsx';
+import Badges from '../../components/Badges.jsx';
 
 const Profile = () => {
   const { user, updateUser } = useAuth();
@@ -56,7 +57,7 @@ const Profile = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className=" m-8 space-y-6">
       <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
         <div className="flex items-center gap-4">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
@@ -69,8 +70,10 @@ const Profile = () => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="card space-y-5 max-w-3xl">
-        <div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        {/* Left Side: Profile Form */}
+        <form onSubmit={handleSubmit} className="card space-y-5 lg:col-span-2 shadow-lg border border-slate-100">
+          <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Full Name *
           </label>
@@ -161,10 +164,16 @@ const Profile = () => {
           />
         </div>
 
-        <button type="submit" disabled={loading} className=" bg-blue-900 border-2 border-dashed btn-primary w-full sm:w-auto">
+        <button type="submit" disabled={loading} className=" bg-blue-900 border-2 border-dashed btn-primary w-full sm:w-auto mt-4 px-8 py-3 text-lg transition-transform hover:-translate-y-1">
           {loading ? 'Updating...' : 'Update Profile'}
         </button>
       </form>
+
+      {/* Right Side: Gamification feature */}
+      <div className="lg:col-span-1 lg:sticky lg:top-8 w-full z-10">
+        <Badges />
+      </div>
+      </div>
     </div>
   );
 };

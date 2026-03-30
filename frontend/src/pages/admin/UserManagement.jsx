@@ -54,7 +54,7 @@ const UserManagement = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="space-y-6">
+    <div className="m-8 space-y-6">
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">User Management</h1>
       </div>

@@ -3,6 +3,8 @@ import Notification from '../models/Notification.js';
 import { calculateSkillMatch } from '../utils/skillMatch.js';
 import { getIO } from '../config/socket.js';
 import sendEmail from '../utils/emailService.js';
+import { awardBadge } from '../utils/badgeService.js';
+import User from '../models/User.js';
 
 // @desc    Get all projects
 // @route   GET /api/projects
@@ -169,6 +171,18 @@ export const updateProject = async (req, res) => {
 
     // Notify project owner when status changes
     if (fieldsToUpdate.status && fieldsToUpdate.status !== prevStatus) {
+      if (fieldsToUpdate.status === 'completed') {
+        const uniqueMembers = new Set([
+          project.owner._id.toString(),
+          ...project.teamMembers.map(m => m._id.toString())
+        ]);
+        for (const memberId of uniqueMembers) {
+          // Gamification: Earn +50 Points and +1 Completed Project stat natively securely
+          await User.findByIdAndUpdate(memberId, { $inc: { points: 50, completedProjects: 1 } });
+          await awardBadge(memberId, 'Project Finisher');
+        }
+      }
+
       const action = fieldsToUpdate.status === 'approved' ? 'approved' : fieldsToUpdate.status === 'rejected' ? 'rejected' : fieldsToUpdate.status;
       const notification = await Notification.create({
         user: project.owner._id,

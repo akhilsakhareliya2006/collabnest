@@ -19,11 +19,15 @@ import adminRoutes from './routes/admin.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import fileRoutes from './routes/files.js';
 import certificateRoutes from './routes/certificateRoutes.js';
+import badgeRoutes from './routes/badgeRoutes.js';
+import leaderboardRoutes from './routes/leaderboardRoutes.js';
+import { seedBadges } from './utils/badgeService.js';
 
 // Env vars loaded via import 'dotenv/config' above
 
 // Connect to database
 await connectDB();
+await seedBadges();
 
 // Initialize Express app
 const app = express();
@@ -70,6 +74,8 @@ app.use('/api/join-requests', joinRequestRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/files', fileRoutes);
 app.use('/api/certificates', certificateRoutes);
+app.use('/api/badges', badgeRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
 
 
 app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));

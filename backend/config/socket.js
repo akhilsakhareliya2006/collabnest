@@ -120,6 +120,16 @@ export const initializeSocket = (server) => {
           message: message.trim()
         });
 
+        // Gamification: Earn +1 Point per message sent
+        await User.findByIdAndUpdate(socket.userId, { $inc: { points: 1 } });
+
+
+        // Gamification: Award 'Top Contributor' badge if message count >= 20
+        const messageCount = await Chat.countDocuments({ sender: socket.userId });
+        if (messageCount >= 20) {
+          import('../utils/badgeService.js').then(({ awardBadge }) => awardBadge(socket.userId, 'Top Contributor')).catch(console.error);
+        }
+
         const populatedMessage = await Chat.findById(chatMessage._id)
           .populate('sender', 'name email avatar');
 

@@ -10,7 +10,8 @@ import {
   UsersIcon,
   ClockIcon,
   ChartIcon,
-  BellIcon
+  BellIcon,
+  TrophyIcon
 } from '../common/Icons.jsx';
 import api from '../../services/api.js';
 
@@ -38,6 +39,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
     { path: '/student/projects', label: 'My Projects', icon: FolderIcon },
     { path: '/student/browse', label: 'Browse Projects', icon: SearchIcon },
     { path: '/student/profile', label: 'Profile', icon: UserIcon },
+    { path: '/student/leaderboard', label: 'Leaderboard', icon: TrophyIcon },
     { path: '/notifications', label: 'Notifications', icon: BellIcon }
   ];
 
@@ -46,6 +48,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
     { path: '/faculty/projects', label: 'All Projects', icon: FolderIcon },
     { path: '/faculty/pending', label: 'Pending Approval', icon: ClockIcon },
     { path: '/faculty/analytics', label: 'Analytics', icon: ChartIcon },
+    { path: '/faculty/leaderboard', label: 'Leaderboard', icon: TrophyIcon },
     { path: '/notifications', label: 'Notifications', icon: BellIcon }
   ];
 

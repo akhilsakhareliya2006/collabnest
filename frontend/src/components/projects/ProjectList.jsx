@@ -41,6 +41,7 @@ const ProjectList = ({ filters = {} }) => {
         ...filters
       });
       if (debouncedSearch) params.append('search', debouncedSearch);
+      
 
       const data = await api.get(`/projects?${params}`);
       setProjects(data.projects || []);
@@ -67,7 +68,7 @@ const ProjectList = ({ filters = {} }) => {
     : 'Explore and filter available projects.';
 
   return (
-    <div className="m-4 space-y-6">
+    <div className="m-8 space-y-6">
       <div className={`card ${isFacultyProjects ? 'bg-blue-900/100 from-primary-500 to-primary-600 text-white border-0' : ''}`}>
         <h1 className={`text-3xl font-bold ${isFacultyProjects ? 'text-white' : 'text-gray-900 dark:text-white'}`}>{heading}</h1>
         <p className={`mt-2 ${isFacultyProjects ? 'text-primary-100' : 'text-gray-600 dark:text-gray-400'}`}>{subtitle}</p>
