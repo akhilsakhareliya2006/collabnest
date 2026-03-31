@@ -1,4 +1,17 @@
 import User from '../models/User.js';
+import fs from 'fs';
+import path from 'path';
+import cloudinary from 'cloudinary';
+import streamifier from 'streamifier';
+
+// configure cloudinary (middleware already configures but ensure access)
+cloudinary.v2.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
+});
+
+const isCloudinaryConfigured = process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET;
 
 // @desc    Get all users
 // @route   GET /api/users
@@ -201,6 +214,87 @@ export const getUserStats = async (req, res) => {
       success: false,
       error: error.message
     });
+  }
+};
+
+// @desc    Upload or update profile image
+// @route   POST /api/users/upload-profile
+// @access  Private
+export const uploadProfileImage = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, error: 'No file uploaded' });
+    }
+
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ success: false, error: 'User not found' });
+
+    // Remove previous image if exists
+    if (user.imagePublicId && isCloudinaryConfigured) {
+      try { await cloudinary.v2.uploader.destroy(user.imagePublicId); } catch (e) { /* ignore */ }
+    } else if (user.profileImage && user.profileImage.startsWith('/uploads')) {
+      try {
+        const filePath = path.join(process.cwd(), user.profileImage.replace(/^\//, ''));
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+      } catch (e) {
+        /* ignore */
+      }
+    }
+
+    if (isCloudinaryConfigured && req.file.buffer) {
+      // upload to cloudinary using upload_stream
+      const streamUpload = (fileBuffer) => new Promise((resolve, reject) => {
+        const stream = cloudinary.v2.uploader.upload_stream({ folder: 'collabnest/profiles', resource_type: 'image' }, (error, result) => {
+          if (result) resolve(result);
+          else reject(error);
+        });
+        streamifier.createReadStream(fileBuffer).pipe(stream);
+      });
+
+      const result = await streamUpload(req.file.buffer);
+      user.profileImage = result.secure_url;
+      user.imagePublicId = result.public_id;
+    } else {
+      // Local storage: multer.diskStorage saved file to uploads/
+      const filename = req.file.filename || path.basename(req.file.path || '');
+      user.profileImage = `/uploads/${filename}`;
+      user.imagePublicId = '';
+    }
+
+    await user.save();
+
+    res.json({ success: true, user });
+  } catch (error) {
+    console.error('uploadProfileImage error', error);
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+// @desc    Delete profile image
+// @route   DELETE /api/users/delete-profile
+// @access  Private
+export const deleteProfileImage = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ success: false, error: 'User not found' });
+
+    if (user.imagePublicId && isCloudinaryConfigured) {
+      try { await cloudinary.v2.uploader.destroy(user.imagePublicId); } catch (e) { /* ignore */ }
+    } else if (user.profileImage && user.profileImage.startsWith('/uploads')) {
+      try {
+        const filePath = path.join(process.cwd(), user.profileImage.replace(/^\//, ''));
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+      } catch (e) { /* ignore */ }
+    }
+
+    user.profileImage = '';
+    user.imagePublicId = '';
+
+    await user.save();
+
+    res.json({ success: true, user });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
   }
 };
 

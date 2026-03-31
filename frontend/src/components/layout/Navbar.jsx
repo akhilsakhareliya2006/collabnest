@@ -38,6 +38,16 @@ const Navbar = ({ toggleSidebar }) => {
 
           {user ? (
             <div className="flex items-center space-x-2 md:space-x-4">
+              <Link to={user.role === 'student' ? '/student/profile' : (user.role === 'faculty' ? '/faculty/profile' : '/')} className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full overflow-hidden bg-slate-100 border border-gray-200">
+                  {user.profileImage || user.avatar ? (
+                    <img src={user.profileImage || user.avatar} alt="profile" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-sm font-bold text-slate-600">{user.name ? user.name.charAt(0) : 'U'}</div>
+                  )}
+                </div>
+              </Link>
+
               <span className="hidden sm:block text-sm text-black-700 dark:text-gray-300 truncate max-w-[120px]">
                 {user.name} ({user.role})
               </span>

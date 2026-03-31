@@ -63,8 +63,7 @@ const Home = () => {
 
           <Link
             to="/login"
-            className="px-4 py-2 md:px-8 md:py-4 rounded-xl md:rounded-3xl bg-white/85 dark:bg-slate-800/85 backdrop-blur-3xl border border-slate-200/70 dark:border-slate-700/70 text-sm md:text-base font-semibold text-slate-900 dark:text-slate-100 shadow-xl hover:shadow-2xl hover:bg-white/95 dark:hover:bg-slate-700/95 hover:-translate-y-1 ring-1 ring-slate-200/50 dark:ring-slate-800/50 transition-all duration-500"
-          >
+            className="px-4 py-2 md:px-8 md:py-4 rounded-xl md:rounded-3xl bg-white/85 dark:bg-slate-800/85 backdrop-blur-3xl border-2 border-dashed border-blue-900 hover:border-blue-900 text-sm md:text-base font-semibold text-slate-900 dark:text-slate-100 shadow-xl hover:shadow-2xl hover:bg-white/95 dark:hover:bg-slate-700/95 hover:-translate-y-1 transition-all duration-500"          >
             Sign In
           </Link>
 
@@ -109,9 +108,8 @@ const Home = () => {
               </span>
             </h1>
 
-            <p className="text-lg lg:text-xl text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
-              CollabNest connects students and faculty to work on real-world
-              internships and academic projects—all in one smart platform.
+            <p className="text-justify text-lg lg:text-xl text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
+              <span className="uppercase text-black font-bold">CollabNest</span> empowers students and faculty to collaborate seamlessly on projects and internships, enabling efficient teamwork, real-time communication, and structured progress tracking in one unified platform.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
@@ -123,8 +121,7 @@ const Home = () => {
               </Link>
               <Link
                 to="/login"
-                className="px-6 py-3 md:px-8 md:py-4 border-2 border-slate-200 dark:border-slate-700 rounded-3xl bg-white/80 dark:bg-slate-800/60 backdrop-blur-xl font-semibold text-base md:text-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center"
-              >
+                className="px-6 py-3 md:px-8 md:py-4 border-2 border-dashed border-blue-900 rounded-3xl bg-white/80 dark:bg-slate-800/60 backdrop-blur-xl font-semibold text-base md:text-lg text-center hover:shadow-xl hover:-translate-y-1 hover:border-blue-700 transition-all duration-300"              >
                 View Platform
               </Link>
             </div>

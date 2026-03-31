@@ -45,6 +45,9 @@ export const register = async (req, res) => {
         department: user.department,
         year: user.year,
         skills: user.skills
+        ,
+        profileImage: user.profileImage || '',
+        imagePublicId: user.imagePublicId || ''
       }
     });
   } catch (error) {
@@ -104,7 +107,9 @@ export const login = async (req, res) => {
         year: user.year,
         skills: user.skills,
         bio: user.bio,
-        avatar: user.avatar
+        avatar: user.avatar,
+        profileImage: user.profileImage || '',
+        imagePublicId: user.imagePublicId || ''
       }
     });
   } catch (error) {

@@ -119,7 +119,7 @@ const Leaderboard = () => {
                             <td className="py-4 px-6">
                               <div className="flex items-center gap-3">
                                 <div className="h-10 w-10 shrink-0 bg-gradient-to-tr from-indigo-100 to-blue-50 rounded-full flex items-center justify-center font-bold text-indigo-600 border border-indigo-200">
-                                   {u.avatar ? <img src={u.avatar} alt="avatar" className="h-10 w-10 rounded-full object-cover" /> : u.name?.charAt(0).toUpperCase()}
+                                                { (u.profileImage || u.avatar) ? <img src={u.profileImage || u.avatar} alt="avatar" className="h-10 w-10 rounded-full object-cover" /> : (u.name ? u.name.charAt(0).toUpperCase() : 'U') }
                                 </div>
                                 <div>
                                   <div className="font-bold text-gray-900 flex items-center gap-2">
@@ -163,7 +163,7 @@ const PodiumCard = ({ user, podium, isChampion = false, currentUser }) => {
 
   return (
     <div className={`
-      relative flex flex-col items-center bg-white rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2
+        elative flex flex-col items-center bg-white rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2
       ${isChampion ? 'shadow-[0_20px_50px_-12px_rgba(0,0,0,0.2)] border-2 border-yellow-400/50 py-10 z-10' : 'shadow-xl border border-gray-100'}
       ${isMe ? 'ring-2 ring-blue-400 bg-blue-50/30' : ''}
     `}>
@@ -187,7 +187,7 @@ const PodiumCard = ({ user, podium, isChampion = false, currentUser }) => {
            ${isChampion ? 'h-28 w-28 text-4xl' : 'h-20 w-20 text-2xl'}
            ring-4 ${podium.ring} ring-offset-4
         `}>
-          {user.avatar ? <img src={user.avatar} className="rounded-full object-cover w-full h-full" alt="avatar"/> : <span className="font-black text-slate-400">{user.name.charAt(0)}</span>}
+                {(user.profileImage || user.avatar) ? <img src={user.profileImage || user.avatar} className="rounded-full object-cover w-full h-full" alt="avatar"/> : <span className="font-black text-slate-400">{user.name ? user.name.charAt(0) : 'U'}</span>}
         </div>
         
         {/* Render Emoji directly over Avatar */}
@@ -202,17 +202,17 @@ const PodiumCard = ({ user, podium, isChampion = false, currentUser }) => {
       <p className="text-sm text-gray-500 font-medium mb-5">{user.department}</p>
 
       {/* Stats container */}
-      <div className={`w-full bg-slate-50 rounded-2xl p-4 border border-slate-100 flex flex-col items-center justify-center ${isChampion ? 'bg-gradient-to-b from-yellow-50/50 to-white border-yellow-100' : ''}`}>
-         <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Total Score</div>
+      <div className={`w-full bg-slate-50 rounded-2xl p-4 border-2 border-dashed border-blue-900 flex flex-col items-center justify-center ${isChampion ? 'bg-gradient-to-b from-yellow-50/50 to-white border-yellow-500' : ''}`}>
+         <div className="text-xs font-bold text-gray-700 uppercase tracking-widest mb-1">Total Score</div>
          <div className={`font-black ${isChampion ? 'text-5xl text-transparent bg-clip-text bg-gradient-to-br from-yellow-500 to-amber-700' : 'text-4xl text-indigo-900'}`}>{user.points}</div>
          
          <div className="flex w-full justify-between items-center mt-4 pt-4 border-t border-slate-200">
             <div className="text-center w-1/2 border-r border-slate-200">
-               <div className="text-[10px] font-bold text-gray-500 uppercase">Projects</div>
+               <div className="text-[10px] font-bold text-gray-700 uppercase">Projects</div>
                <div className="font-black text-gray-800 text-lg">{user.completedProjects}</div>
             </div>
             <div className="text-center w-1/2">
-               <div className="text-[10px] font-bold text-gray-500 uppercase">Badges</div>
+               <div className="text-[10px] font-bold text-gray-700 uppercase">Badges</div>
                <div className="font-black text-orange-600 text-lg">{user.badgeCount}</div>
             </div>
          </div>

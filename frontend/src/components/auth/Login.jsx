@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Logo from '../../images/P_logo.png';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 
@@ -24,7 +25,7 @@ const Login = () => {
       await login(formData.email, formData.password);
       navigate('/dashboard');
     } catch (error) {
-      
+
     } finally {
       setLoading(false);
     }
@@ -32,25 +33,35 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20 dark:from-slate-950 dark:to-slate-900/80 p-4 lg:p-8">
-      
+
       {/* Centered Form Card */}
       <div className="w-full max-w-md lg:max-w-lg space-y-6 md:space-y-8 backdrop-blur-2xl rounded-3xl md:rounded-[2.5rem] shadow-2xl border border-slate-200/50 dark:border-slate-700/50 p-6 md:p-8 lg:p-12 bg-white/95 dark:bg-slate-900/95">
-        
-        {/* Header - Improved Typography */}
-        <div className="text-center">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black bg-gradient-to-r from-slate-700 via-blue-800 to-slate-800 dark:from-slate-200 dark:via-blue-400 dark:to-slate-200 bg-clip-text drop-shadow-xl mb-4 md:mb-6">
-            CollabNest
-          </h1>
-          <div>
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 mb-1">Welcome</h2>
-            <p className="text-slate-600 dark:text-slate-400 font-semibold text-base md:text-lg">Back to CollabNest</p>
+
+        {/* Header - Logo (left) and Title (right) */}
+        <div className=" w-full mb-4">
+          <div className="flex flex-col md:flex-row items-center md:items-center gap-4 md:gap-6">
+            {/* Logo on left */}
+            <div className="flex-shrink-0">
+              <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden bg-white/95 p-3 shadow-sm">
+                <img src={Logo} alt="CollabNest logo" className="w-full h-full object-contain bg-transparent" />
+              </div>
+            </div>
+
+            {/* Title on right */}
+            <div className="text-center md:text-left">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-blue-900 dark:text-slate-200 leading-tight">
+                CollabNest
+              </h1>
+              <h2 className="text-lg md:text-xl font-bold text-slate-700 dark:text-slate-300 mt-1">Welcome</h2>
+              <p className="text-slate-600 dark:text-slate-400 font-medium text-sm md:text-base">Back to CollabNest</p>
+            </div>
           </div>
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-4">
-            
+
             {/* Email Input */}
             <div className="group">
               <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 ml-1">Email Address</label>
@@ -113,15 +124,14 @@ const Login = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-5 px-8 bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-700 hover:from-blue-700 hover:via-indigo-700 hover:to-slate-800 text-white font-bold text-xl rounded-3xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 focus:ring-4 focus:ring-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none backdrop-blur-sm"
-          >
+            className="w-full py-5 px-8 bg-gradient-to-r from-blue-900 to-blue-800 hover:from-blue-800 hover:to-blue-700 text-white font-bold text-xl rounded-3xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 focus:ring-4 focus:ring-blue-900/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none backdrop-blur-sm"          >
             {loading ? 'Processing...' : 'Sign In'}
           </button>
 
           <div className="text-center pt-4">
             <p className="text-slate-600 dark:text-slate-400 font-medium">
               Don't have an account?{' '}
-              <Link to="/register" className="text-blue-600 hover:text-blue-700 dark:text-blue-400 font-bold decoration-2 underline-offset-4 hover:underline">
+              <Link to="/register" className="text-blue-900 hover:text-blue-700 dark:text-blue-400 font-bold decoration-2 underline-offset-4 hover:underline">
                 Register here
               </Link>
             </p>

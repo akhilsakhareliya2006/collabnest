@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import toast from 'react-hot-toast';
 import { UserIcon } from '../../components/common/Icons.jsx';
 import Badges from '../../components/Badges.jsx';
+import ProfileImageUploader from '../../components/ProfileImageUploader.jsx';
 
 const Profile = () => {
   const { user, updateUser } = useAuth();
@@ -59,13 +60,18 @@ const Profile = () => {
   return (
     <div className=" m-8 space-y-6">
       <div className="card bg-blue-900/100 backdrop-blur-lg rounded-2xl border border-white/10 shadow-xl text-white">
-        <div className="flex items-center gap-4">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
-            <UserIcon className="w-6 h-6" />
-          </span>
-          <div>
-            <h1 className="text-3xl font-bold">My Profile</h1>
-            <p className="text-white mt-1">Keep your academic profile complete to find better team matches.</p>
+        <div className="flex items-center gap-4 justify-between">
+          <div className="flex items-center gap-4">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
+              <UserIcon className="w-6 h-6" />
+            </span>
+            <div>
+              <h1 className="text-3xl font-bold">My Profile</h1>
+              <p className="text-white mt-1">Keep your academic profile complete to find better team matches.</p>
+            </div>
+          </div>
+          <div className="hidden sm:block">
+            <ProfileImageUploader size={64} />
           </div>
         </div>
       </div>
